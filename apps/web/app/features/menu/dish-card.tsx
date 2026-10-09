@@ -35,6 +35,7 @@ export function DishCard({
     <article
       className={cn(
         'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sand-300 bg-paper',
+        variant === 'feature' && 'lg:flex-row',
         'transition-[box-shadow,transform,border-color] duration-500 ease-out-expo hover:-translate-y-1 hover:border-sand-400 hover:shadow-lift',
         className,
       )}
@@ -43,7 +44,8 @@ export function DishCard({
       <div
         className={cn(
           'relative overflow-hidden bg-sand',
-          variant === 'feature' ? 'aspect-[4/3] lg:aspect-auto lg:flex-1' : 'aspect-[4/3]',
+          'aspect-[4/3]',
+          variant === 'feature' && 'lg:w-[58%] lg:shrink-0 lg:self-center',
         )}
       >
         {image ? (
@@ -85,7 +87,12 @@ export function DishCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div
+        className={cn(
+          'flex flex-1 flex-col gap-3 p-5',
+          variant === 'feature' && 'lg:justify-center lg:gap-4 lg:p-10',
+        )}
+      >
         <div className="flex items-center gap-2">
           <VegMark vegetarian={item.isVegetarian} />
           <span className="eyebrow text-[0.65rem] text-charcoal-600">{item.category.name}</span>
@@ -104,7 +111,12 @@ export function DishCard({
             {item.name}
           </Link>
         </h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-charcoal-600">
+        <p
+          className={cn(
+            'text-sm leading-relaxed text-charcoal-600',
+            variant === 'feature' ? 'lg:text-base' : 'line-clamp-2',
+          )}
+        >
           {item.shortDescription}
         </p>
         <DietaryTags
@@ -113,7 +125,12 @@ export function DishCard({
           isGlutenFree={item.isGlutenFree}
           spiceLevel={item.spiceLevel}
         />
-        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+        <div
+          className={cn(
+            'mt-auto flex items-center justify-between gap-3 pt-2',
+            variant === 'feature' && 'lg:mt-4',
+          )}
+        >
           <p className="font-display text-xl tabular-nums">
             <span className="sr-only">Price </span>
             {money(item.priceMinor)}

@@ -1,0 +1,899 @@
+{
+  "optionTemplates": {
+    "pizza": [
+      {
+        "name": "Size",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [
+          { "name": "10\" Personal", "priceDelta": "0.00", "isDefault": true },
+          { "name": "12\" Classic", "priceDelta": "120.00" },
+          { "name": "14\" Sharing", "priceDelta": "240.00" }
+        ]
+      },
+      {
+        "name": "Extras",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 4,
+        "options": [
+          { "name": "Extra burrata", "priceDelta": "120.00" },
+          { "name": "Extra fior di latte", "priceDelta": "60.00" },
+          { "name": "Wild rocket", "priceDelta": "50.00" },
+          { "name": "Calabrian chilli oil", "priceDelta": "40.00" },
+          { "name": "Black truffle drizzle", "priceDelta": "90.00" }
+        ]
+      }
+    ],
+    "pasta": [
+      {
+        "name": "Portion",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [
+          { "name": "Regular", "priceDelta": "0.00", "isDefault": true },
+          { "name": "Large", "priceDelta": "110.00" }
+        ]
+      },
+      {
+        "name": "Add-ons",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 3,
+        "options": [
+          { "name": "Parmigiano shavings", "priceDelta": "60.00" },
+          { "name": "Grilled chicken", "priceDelta": "120.00" },
+          { "name": "Garlic focaccia", "priceDelta": "90.00" }
+        ]
+      }
+    ],
+    "steak": [
+      {
+        "name": "Doneness",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [
+          { "name": "Rare" },
+          { "name": "Medium rare", "isDefault": true },
+          { "name": "Medium" },
+          { "name": "Well done" }
+        ]
+      },
+      {
+        "name": "Sides",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 2,
+        "options": [
+          { "name": "Rosemary fries", "priceDelta": "120.00" },
+          { "name": "Charred greens", "priceDelta": "110.00" },
+          { "name": "Garlic mash", "priceDelta": "110.00" }
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "name": "Sides",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 2,
+        "options": [
+          { "name": "Rosemary fries", "priceDelta": "120.00" },
+          { "name": "Charred greens", "priceDelta": "110.00" },
+          { "name": "Garlic mash", "priceDelta": "110.00" }
+        ]
+      }
+    ],
+    "spice": [
+      {
+        "name": "Spice level",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [{ "name": "Mild" }, { "name": "Medium", "isDefault": true }, { "name": "Hot" }]
+      }
+    ],
+    "curry": [
+      {
+        "name": "Spice level",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [{ "name": "Mild" }, { "name": "Medium", "isDefault": true }, { "name": "Hot" }]
+      },
+      {
+        "name": "Breads & rice",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 3,
+        "options": [
+          { "name": "Garlic naan", "priceDelta": "70.00" },
+          { "name": "Butter roti", "priceDelta": "40.00" },
+          { "name": "Jeera rice", "priceDelta": "110.00" }
+        ]
+      }
+    ],
+    "bowl": [
+      {
+        "name": "Add protein",
+        "selectionType": "SINGLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 1,
+        "options": [
+          { "name": "Grilled halloumi", "priceDelta": "120.00" },
+          { "name": "Charred chicken", "priceDelta": "140.00" },
+          { "name": "Smoked tofu", "priceDelta": "100.00" }
+        ]
+      }
+    ],
+    "dessert": [
+      {
+        "name": "Make it à la mode",
+        "selectionType": "MULTIPLE",
+        "isRequired": false,
+        "minSelect": 0,
+        "maxSelect": 1,
+        "options": [{ "name": "Scoop of vanilla bean gelato", "priceDelta": "90.00" }]
+      }
+    ],
+    "drink": [
+      {
+        "name": "Size",
+        "selectionType": "SINGLE",
+        "isRequired": true,
+        "minSelect": 1,
+        "maxSelect": 1,
+        "options": [
+          { "name": "Regular (350 ml)", "isDefault": true },
+          { "name": "Large (500 ml)", "priceDelta": "60.00" }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "category": "small-plates",
+      "slug": "heirloom-tomato-bruschetta",
+      "name": "Heirloom Tomato Bruschetta",
+      "shortDescription": "Charred sourdough, heirloom tomatoes, basil and cold-pressed olive oil.",
+      "description": "Thick slices of our 48-hour sourdough are grilled over the embers, rubbed with garlic and piled high with marinated heirloom tomatoes, torn basil and a generous pour of peppery single-estate olive oil. Simple, bright and gone in minutes.",
+      "price": "329.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "allergens": ["gluten"],
+      "calories": 280,
+      "prepTimeMinutes": 10
+    },
+    {
+      "category": "small-plates",
+      "slug": "smoked-salmon-avocado-crostini",
+      "name": "Smoked Salmon & Avocado Crostini",
+      "shortDescription": "Hot-smoked salmon rillette, crushed avocado and pickled shallot on crostini.",
+      "description": "Crisp crostini spread with lime-crushed avocado, topped with a whipped rillette of hearth-smoked salmon, pickled shallots and dill. Served with a little pot of chilli jam for dipping.",
+      "price": "449.00",
+      "allergens": ["fish", "gluten", "dairy"],
+      "calories": 340,
+      "prepTimeMinutes": 10
+    },
+    {
+      "category": "small-plates",
+      "slug": "lamb-kofta-meatballs",
+      "name": "Lamb Kofta Meatballs",
+      "shortDescription": "Spiced lamb meatballs over wild rocket with your choice of dip.",
+      "description": "Hand-rolled lamb kofta with cumin, sumac and fresh mint, seared over the fire and finished in the oven. Served on wild rocket with toasted pine nuts and a cooling dip.",
+      "price": "479.00",
+      "spiceLevel": 1,
+      "allergens": ["gluten", "egg", "dairy", "nuts"],
+      "calories": 520,
+      "prepTimeMinutes": 15,
+      "optionGroups": [
+        {
+          "name": "Dip",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [{ "name": "Mint yoghurt", "isDefault": true }, { "name": "Harissa tomato" }]
+        }
+      ]
+    },
+    {
+      "category": "small-plates",
+      "slug": "crispy-falafel-tahini",
+      "name": "Crispy Falafel & Tahini",
+      "shortDescription": "Herb-packed chickpea falafel with lemon tahini and pickled turnips.",
+      "description": "Green with parsley, coriander and spring onion, our falafel is fried to order until crackling outside and fluffy within. Served with lemon tahini, pink pickled turnips and a scatter of sumac.",
+      "price": "349.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "allergens": ["sesame"],
+      "calories": 410,
+      "prepTimeMinutes": 12
+    },
+    {
+      "category": "small-plates",
+      "slug": "fire-roasted-pumpkin-soup",
+      "name": "Fire-Roasted Pumpkin Soup",
+      "shortDescription": "Ember-roasted pumpkin, brown butter, feta and toasted seeds.",
+      "description": "Pumpkin roasted whole in the dying embers overnight, blended silky with brown butter and a whisper of nutmeg. Finished with crumbled feta, toasted pumpkin seeds and chilli oil.",
+      "price": "299.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "allergens": ["dairy"],
+      "calories": 260,
+      "prepTimeMinutes": 8
+    },
+    {
+      "category": "small-plates",
+      "slug": "charred-vegetable-dumplings",
+      "name": "Charred Vegetable Dumplings",
+      "shortDescription": "Pan-fried dumplings with smoked chilli crisp and black vinegar.",
+      "description": "Delicate wrappers filled with charred cabbage, shiitake and ginger, steamed then crisped in a hot pan. Served with smoked chilli crisp and a sharp black vinegar dressing.",
+      "price": "369.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "spiceLevel": 1,
+      "allergens": ["gluten", "soy", "sesame"],
+      "calories": 330,
+      "prepTimeMinutes": 14,
+      "optionGroups": [
+        {
+          "name": "Portion",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "6 pieces", "isDefault": true },
+            { "name": "10 pieces", "priceDelta": "180.00" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "small-plates",
+      "slug": "smoked-potato-samosas",
+      "name": "Smoked Potato Samosas",
+      "shortDescription": "Flaky samosas with smoked potato and peas, mint and tamarind chutneys.",
+      "description": "Our nod to the streets of Pune: hand-folded pastry filled with smoked potato, green peas and toasted spices, served with bright mint chutney and sweet-sour tamarind.",
+      "price": "279.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "spiceLevel": 1,
+      "allergens": ["gluten"],
+      "calories": 360,
+      "prepTimeMinutes": 10
+    },
+    {
+      "category": "small-plates",
+      "slug": "garlic-butter-prawns",
+      "name": "Garlic Butter Prawns",
+      "shortDescription": "Whole prawns flashed over fire with garlic, chilli and lemon butter.",
+      "description": "Sustainably farmed whole prawns grilled over a roaring flame and tossed in foaming garlic, chilli and lemon butter. Bring bread for the sauce.",
+      "price": "649.00",
+      "isGlutenFree": true,
+      "spiceLevel": 1,
+      "allergens": ["shellfish", "dairy"],
+      "calories": 390,
+      "prepTimeMinutes": 12
+    },
+    {
+      "category": "small-plates",
+      "slug": "buttermilk-chicken-bites",
+      "name": "Buttermilk Chicken Bites",
+      "shortDescription": "Buttermilk-brined crispy chicken with a dipping sauce of your choice.",
+      "description": "Chicken thigh brined overnight in spiced buttermilk, dredged and fried until shatteringly crisp. Served with pickled cucumber and your choice of dip.",
+      "price": "399.00",
+      "spiceLevel": 1,
+      "allergens": ["gluten", "dairy", "egg"],
+      "calories": 580,
+      "prepTimeMinutes": 14,
+      "optionGroups": [
+        {
+          "name": "Dip",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Smoked chipotle mayo", "isDefault": true },
+            { "name": "Honey mustard" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "margherita-dop",
+      "name": "Margherita DOP",
+      "shortDescription": "San Marzano tomato, fior di latte, basil and olive oil.",
+      "description": "The pizza that judges every pizzeria. San Marzano tomatoes crushed by hand, fior di latte, fresh basil and a ribbon of olive oil on a blistered, leopard-spotted crust.",
+      "price": "549.00",
+      "isVegetarian": true,
+      "isFeatured": true,
+      "allergens": ["gluten", "dairy"],
+      "calories": 820,
+      "prepTimeMinutes": 12,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "burrata-wild-greens-pizza",
+      "name": "Burrata & Wild Greens",
+      "shortDescription": "Spinach, ricotta and a whole burrata torn over at the pass.",
+      "description": "A white base of garlic ricotta and wilted spinach, baked until bubbling, then topped with a whole burrata, lemon zest and a tangle of wild greens.",
+      "price": "689.00",
+      "isVegetarian": true,
+      "isFeatured": true,
+      "allergens": ["gluten", "dairy"],
+      "calories": 910,
+      "prepTimeMinutes": 13,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "diavola-chicken-pepperoni",
+      "name": "Diavola Chicken Pepperoni",
+      "shortDescription": "Spicy chicken pepperoni, Calabrian chilli and hot honey.",
+      "description": "Our house-cured chicken pepperoni curls into crisp little cups in the fire, over tomato, mozzarella and Calabrian chilli, finished with a drizzle of hot honey.",
+      "price": "649.00",
+      "spiceLevel": 2,
+      "allergens": ["gluten", "dairy"],
+      "calories": 940,
+      "prepTimeMinutes": 12,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "smoked-chicken-caramelised-onion",
+      "name": "Smoked Chicken & Caramelised Onion",
+      "shortDescription": "Hearth-smoked chicken, slow-cooked onions and smoked mozzarella.",
+      "description": "Tender pulled chicken from the smoker, sweet onions cooked low for three hours, smoked mozzarella and a scatter of fresh coriander.",
+      "price": "679.00",
+      "allergens": ["gluten", "dairy"],
+      "calories": 960,
+      "prepTimeMinutes": 13,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "truffle-mushroom-bianca",
+      "name": "Truffle Mushroom Bianca",
+      "shortDescription": "Wild mushrooms, taleggio, thyme and black truffle.",
+      "description": "No tomato here: a white pizza of roasted wild mushrooms, melting taleggio and fresh thyme, finished with shaved black truffle as it leaves the oven.",
+      "price": "729.00",
+      "isVegetarian": true,
+      "isChefSpecial": true,
+      "allergens": ["gluten", "dairy"],
+      "calories": 890,
+      "prepTimeMinutes": 13,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "wood-fired-pizza",
+      "slug": "kalamata-olive-heirloom-tomato",
+      "name": "Kalamata Olive & Heirloom Tomato",
+      "shortDescription": "Olives, roasted heirloom tomatoes, oregano and basil.",
+      "description": "A Mediterranean tribute to our name: Kalamata olives, slow-roasted heirloom tomatoes, wild oregano, mozzarella and plenty of fresh basil.",
+      "price": "599.00",
+      "isVegetarian": true,
+      "allergens": ["gluten", "dairy"],
+      "calories": 850,
+      "prepTimeMinutes": 12,
+      "optionTemplate": "pizza"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "penne-arrabbiata",
+      "name": "Penne Arrabbiata",
+      "shortDescription": "Fiery tomato, garlic and chilli sauce with parsley.",
+      "description": "An angry, wonderful classic: San Marzano tomatoes cooked down with plenty of garlic and dried chilli, tossed with bronze-die penne and finished with parsley and olive oil.",
+      "price": "449.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "spiceLevel": 2,
+      "allergens": ["gluten"],
+      "calories": 610,
+      "prepTimeMinutes": 12,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "chilli-prawn-linguine",
+      "name": "Chilli Prawn Linguine",
+      "shortDescription": "Fire-kissed prawns, cherry tomatoes, chilli and lemon.",
+      "description": "Fresh linguine tossed with prawns seared over the flame, blistered cherry tomatoes, garlic, chilli and lemon zest, loosened with a splash of the pasta water.",
+      "price": "729.00",
+      "spiceLevel": 2,
+      "isChefSpecial": true,
+      "allergens": ["gluten", "shellfish", "egg"],
+      "calories": 680,
+      "prepTimeMinutes": 14,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "lamb-ragu-pappardelle",
+      "name": "Lamb Ragù Pappardelle",
+      "shortDescription": "Eight-hour lamb shoulder ragù with ribbons of fresh pappardelle.",
+      "description": "Lamb shoulder smoked over oak, then braised for eight hours with red wine, tomato and rosemary until it falls apart. Folded through wide, silky pappardelle and finished with pecorino.",
+      "price": "749.00",
+      "isFeatured": true,
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 780,
+      "prepTimeMinutes": 14,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "porcini-beef-fettuccine",
+      "name": "Porcini & Beef Fettuccine",
+      "shortDescription": "Seared beef, porcini cream and fresh fettuccine.",
+      "description": "Strips of seared beef with porcini mushrooms in a light cream sauce, tossed with fresh egg fettuccine, black pepper and parmigiano.",
+      "price": "699.00",
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 820,
+      "prepTimeMinutes": 14,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "smoked-chicken-carbonara",
+      "name": "Smoked Chicken Carbonara",
+      "shortDescription": "Silky egg yolk sauce, smoked chicken, pecorino and black pepper.",
+      "description": "Our take on the Roman classic with house-smoked chicken in place of guanciale: glossy egg yolk and pecorino sauce, cracked black pepper and spaghetti cooked just al dente.",
+      "price": "599.00",
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 760,
+      "prepTimeMinutes": 12,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "basil-pesto-farfalle",
+      "name": "Basil Pesto Farfalle",
+      "shortDescription": "Pounded basil and pine nut pesto with blistered cherry tomatoes.",
+      "description": "Pesto pounded by hand every morning from Genovese basil, pine nuts, garlic and parmigiano, tossed with farfalle and sweet blistered cherry tomatoes.",
+      "price": "479.00",
+      "isVegetarian": true,
+      "allergens": ["gluten", "dairy", "nuts"],
+      "calories": 690,
+      "prepTimeMinutes": 11,
+      "optionTemplate": "pasta"
+    },
+    {
+      "category": "fresh-pasta",
+      "slug": "baked-lasagna-al-forno",
+      "name": "Baked Lasagna al Forno",
+      "shortDescription": "Layers of fresh pasta, slow-cooked ragù and béchamel, baked in the oven.",
+      "description": "Seven layers of fresh egg pasta, slow-cooked chicken and beef ragù and nutmeg béchamel, baked in the wood oven until the edges caramelise. Served with a crisp leaf salad.",
+      "price": "649.00",
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 880,
+      "prepTimeMinutes": 10
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "tomahawk-ribeye-for-two",
+      "name": "Tomahawk Ribeye for Two",
+      "shortDescription": "1 kg dry-aged tomahawk, cooked over oak embers and carved at the pass.",
+      "description": "Our showpiece: a dry-aged tomahawk ribeye seasoned simply with salt, cooked slowly over oak embers and rested on the bone. Carved and served with chimichurri, roasted garlic and bone-marrow butter.",
+      "price": "2490.00",
+      "isGlutenFree": true,
+      "isChefSpecial": true,
+      "allergens": ["dairy"],
+      "calories": 1650,
+      "prepTimeMinutes": 35,
+      "optionTemplate": "steak"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "sliced-picanha",
+      "name": "Sliced Picanha",
+      "shortDescription": "Fire-grilled rump cap with chimichurri and charred lime.",
+      "description": "The Brazilian butcher's favourite cut: rump cap with its fat cap scored and rendered over high heat, sliced against the grain and served with chimichurri and charred lime.",
+      "price": "1290.00",
+      "isGlutenFree": true,
+      "allergens": [],
+      "calories": 820,
+      "prepTimeMinutes": 22,
+      "optionTemplate": "steak"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "smoked-lamb-ribs",
+      "name": "Smoked Lamb Ribs",
+      "shortDescription": "Twelve-hour smoked lamb ribs with a glaze of your choice.",
+      "description": "Lamb ribs rubbed with coriander and fennel, smoked low and slow for twelve hours, then lacquered over the flame. We make a limited number each day, so they often sell out.",
+      "price": "1190.00",
+      "isGlutenFree": true,
+      "isChefSpecial": true,
+      "isAvailable": false,
+      "spiceLevel": 1,
+      "allergens": [],
+      "calories": 980,
+      "prepTimeMinutes": 18,
+      "optionGroups": [
+        {
+          "name": "Glaze",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Pomegranate molasses", "isDefault": true },
+            { "name": "Smoked chilli honey" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "hearth-mixed-grill",
+      "name": "Hearth Mixed Grill",
+      "shortDescription": "Chicken, lamb kofta and spiced sausage skewers with grilled vegetables.",
+      "description": "A generous board for the hungry: chicken thigh, lamb kofta and spiced chicken sausage skewers, grilled peppers, aubergine and baby potatoes, with three house sauces.",
+      "price": "1490.00",
+      "isGlutenFree": true,
+      "spiceLevel": 1,
+      "allergens": ["dairy"],
+      "calories": 1420,
+      "prepTimeMinutes": 25,
+      "optionTemplate": "sides"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "tandoor-chicken-tikka",
+      "name": "Tandoor Chicken Tikka",
+      "shortDescription": "Yoghurt-marinated chicken skewers, charred in the tandoor.",
+      "description": "Chicken thigh marinated overnight in hung yoghurt, Kashmiri chilli and garam masala, threaded on skewers and charred in the tandoor. Served with mint chutney and pickled onions.",
+      "price": "549.00",
+      "isGlutenFree": true,
+      "isFeatured": true,
+      "spiceLevel": 2,
+      "allergens": ["dairy"],
+      "calories": 480,
+      "prepTimeMinutes": 18,
+      "optionTemplate": "spice"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "lemon-herb-chicken",
+      "name": "Lemon & Herb Half Chicken",
+      "shortDescription": "Spatchcocked half chicken with lemon, garlic and herbs.",
+      "description": "Free-range chicken spatchcocked, marinated in lemon, garlic, thyme and rosemary, then cooked skin-side down over the embers until golden and juicy.",
+      "price": "629.00",
+      "isGlutenFree": true,
+      "allergens": [],
+      "calories": 690,
+      "prepTimeMinutes": 24,
+      "optionTemplate": "sides"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "cedar-smoked-salmon",
+      "name": "Cedar-Smoked Salmon",
+      "shortDescription": "Salmon fillet smoked on a cedar plank with dill and lemon.",
+      "description": "A thick salmon fillet cooked on a smouldering cedar plank, glazed with maple and miso, served with dill crème fraîche and a lemon cheek.",
+      "price": "1190.00",
+      "isGlutenFree": true,
+      "isChefSpecial": true,
+      "allergens": ["fish", "dairy", "soy"],
+      "calories": 620,
+      "prepTimeMinutes": 20,
+      "optionTemplate": "sides"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "smoked-butter-chicken",
+      "name": "Smoked Butter Chicken",
+      "shortDescription": "Tandoor chicken in a smoky tomato, butter and fenugreek gravy.",
+      "description": "Tandoor-charred chicken simmered in a velvety tomato and butter gravy, smoked with a live coal just before serving and finished with dried fenugreek and cream.",
+      "price": "599.00",
+      "isGlutenFree": true,
+      "isFeatured": true,
+      "spiceLevel": 1,
+      "allergens": ["dairy", "nuts"],
+      "calories": 720,
+      "prepTimeMinutes": 18,
+      "optionTemplate": "curry"
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "dum-lamb-biryani",
+      "name": "Dum Lamb Biryani",
+      "shortDescription": "Saffron basmati and slow-cooked lamb, sealed and steamed in the pot.",
+      "description": "Aged basmati layered with spiced lamb, caramelised onions, saffron and mint, sealed under dough and cooked dum-style over embers. Opened at the table, at home.",
+      "price": "699.00",
+      "isGlutenFree": true,
+      "spiceLevel": 2,
+      "allergens": ["dairy", "nuts"],
+      "calories": 860,
+      "prepTimeMinutes": 20,
+      "optionGroups": [
+        {
+          "name": "Add a side",
+          "selectionType": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            { "name": "Burani raita", "priceDelta": "60.00" },
+            { "name": "Mirchi ka salan", "priceDelta": "80.00" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "from-the-hearth",
+      "slug": "paneer-makhani-garlic-naan",
+      "name": "Paneer Makhani & Garlic Naan",
+      "shortDescription": "Charred paneer in a silky makhani gravy, with blistered garlic naan.",
+      "description": "Cubes of fresh paneer charred in the tandoor, folded into a rich tomato and cashew makhani gravy. Served with a garlic naan straight from the oven wall.",
+      "price": "549.00",
+      "isVegetarian": true,
+      "spiceLevel": 1,
+      "allergens": ["dairy", "gluten", "nuts"],
+      "calories": 840,
+      "prepTimeMinutes": 16,
+      "optionTemplate": "curry"
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "charred-chicken-cobb-bowl",
+      "name": "Charred Chicken Cobb Bowl",
+      "shortDescription": "Fire-grilled chicken, egg, avocado, sweetcorn and crunchy greens.",
+      "description": "Our hearty bowl: charred chicken, soft-boiled egg, avocado, smoky sweetcorn, cherry tomatoes, red cabbage and cucumber on crisp leaves, with your choice of dressing.",
+      "price": "499.00",
+      "isGlutenFree": true,
+      "allergens": ["egg", "dairy"],
+      "calories": 560,
+      "prepTimeMinutes": 10,
+      "optionGroups": [
+        {
+          "name": "Dressing",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Lemon tahini", "isDefault": true },
+            { "name": "Smoked buttermilk ranch" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "mezze-grain-bowl",
+      "name": "Mezze Grain Bowl",
+      "shortDescription": "Bulgur, roasted chickpeas, avocado, pickles and crunchy vegetables.",
+      "description": "A colourful bowl of herby bulgur, roasted chickpeas, avocado, watermelon radish, pickled red onion and charred sweet potato, with lemon tahini.",
+      "price": "449.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "allergens": ["gluten", "sesame"],
+      "calories": 590,
+      "prepTimeMinutes": 9,
+      "optionTemplate": "bowl"
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "village-greek-salad",
+      "name": "Village Greek Salad",
+      "shortDescription": "Tomatoes, cucumber, olives, red onion and a slab of barrel-aged feta.",
+      "description": "No lettuce, as tradition demands: ripe tomatoes, cucumber, green pepper, red onion and Kalamata olives under a slab of barrel-aged feta and dried oregano.",
+      "price": "399.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "allergens": ["dairy"],
+      "calories": 380,
+      "prepTimeMinutes": 8,
+      "optionTemplate": "bowl"
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "heirloom-caprese",
+      "name": "Heirloom Caprese",
+      "shortDescription": "Heirloom tomatoes, fior di latte, basil and aged balsamic.",
+      "description": "The best tomatoes we can find, at room temperature, with torn fior di latte, basil, flaky salt, aged balsamic and plenty of olive oil.",
+      "price": "429.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "allergens": ["dairy"],
+      "calories": 340,
+      "prepTimeMinutes": 7
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "pomegranate-avocado-salad",
+      "name": "Pomegranate & Avocado Salad",
+      "shortDescription": "Spinach, avocado, pomegranate, persimmon and toasted seeds.",
+      "description": "Baby spinach and soft herbs with avocado, pomegranate jewels, persimmon and toasted seeds, dressed in a pomegranate molasses vinaigrette.",
+      "price": "449.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "allergens": ["nuts"],
+      "calories": 360,
+      "prepTimeMinutes": 8,
+      "optionTemplate": "bowl"
+    },
+    {
+      "category": "salads-and-bowls",
+      "slug": "ember-caesar",
+      "name": "Ember Caesar",
+      "shortDescription": "Grilled romaine hearts, anchovy dressing, sourdough crumbs and parmigiano.",
+      "description": "Romaine hearts kissed by the flame, dressed in a punchy anchovy and garlic Caesar, with sourdough crumbs fried in olive oil and a snowfall of parmigiano.",
+      "price": "429.00",
+      "allergens": ["gluten", "egg", "dairy", "fish"],
+      "calories": 470,
+      "prepTimeMinutes": 9,
+      "optionTemplate": "bowl"
+    },
+    {
+      "category": "desserts",
+      "slug": "espresso-tiramisu",
+      "name": "Espresso Tiramisu",
+      "shortDescription": "Savoiardi soaked in espresso, mascarpone cream and cocoa.",
+      "description": "Made each morning and given time to settle: savoiardi soaked in strong espresso, layered with airy mascarpone cream and finished with bitter cocoa.",
+      "price": "349.00",
+      "isVegetarian": true,
+      "isFeatured": true,
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 450,
+      "prepTimeMinutes": 5
+    },
+    {
+      "category": "desserts",
+      "slug": "dark-chocolate-brownie",
+      "name": "Dark Chocolate Brownie",
+      "shortDescription": "Fudgy 70% chocolate brownie with sea salt and chocolate sauce.",
+      "description": "Dense, fudgy and barely set in the middle, made with 70% dark chocolate and toasted walnuts, finished with flaky sea salt and warm chocolate sauce.",
+      "price": "299.00",
+      "isVegetarian": true,
+      "allergens": ["gluten", "egg", "dairy", "nuts"],
+      "calories": 520,
+      "prepTimeMinutes": 5,
+      "optionTemplate": "dessert"
+    },
+    {
+      "category": "desserts",
+      "slug": "raspberry-cream-torte",
+      "name": "Raspberry Cream Torte",
+      "shortDescription": "Light sponge, vanilla cream and fresh raspberries.",
+      "description": "Layers of light genoise sponge, vanilla bean cream and fresh raspberry compote, crowned with whole raspberries.",
+      "price": "379.00",
+      "isVegetarian": true,
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 430,
+      "prepTimeMinutes": 5,
+      "optionTemplate": "dessert"
+    },
+    {
+      "category": "desserts",
+      "slug": "strawberry-panna-cotta",
+      "name": "Strawberry Panna Cotta",
+      "shortDescription": "Vanilla panna cotta set with agar, with macerated strawberries.",
+      "description": "A soft-set vanilla bean panna cotta (set with agar, so it is vegetarian) under a layer of strawberries macerated in a little balsamic and sugar.",
+      "price": "329.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "allergens": ["dairy"],
+      "calories": 340,
+      "prepTimeMinutes": 4
+    },
+    {
+      "category": "desserts",
+      "slug": "salted-caramel-affogato",
+      "name": "Salted Caramel Affogato",
+      "shortDescription": "Vanilla gelato drowned in hot espresso and salted caramel.",
+      "description": "A scoop of vanilla bean gelato, a shot of hot espresso poured over at the last second, and a ribbon of house salted caramel.",
+      "price": "289.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "isChefSpecial": true,
+      "allergens": ["dairy"],
+      "calories": 290,
+      "prepTimeMinutes": 4
+    },
+    {
+      "category": "drinks",
+      "slug": "strawberry-lime-cooler",
+      "name": "Strawberry Lime Cooler",
+      "shortDescription": "Fresh strawberries, lime and mint, topped with sparkling water.",
+      "description": "Fresh strawberries muddled with lime and mint, shaken over ice and lengthened with sparkling water. Bright, tart and not too sweet.",
+      "price": "229.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "allergens": [],
+      "calories": 140,
+      "prepTimeMinutes": 4,
+      "optionTemplate": "drink"
+    },
+    {
+      "category": "drinks",
+      "slug": "garden-mint-mojito",
+      "name": "Garden Mint Mojito",
+      "shortDescription": "Virgin mojito with garden mint, lime and cane sugar.",
+      "description": "Garden mint and lime gently muddled with cane sugar, crushed ice and soda. Alcohol-free and endlessly refreshing.",
+      "price": "219.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "allergens": [],
+      "calories": 120,
+      "prepTimeMinutes": 4,
+      "optionTemplate": "drink"
+    },
+    {
+      "category": "drinks",
+      "slug": "smoked-blackberry-shrub",
+      "name": "Smoked Blackberry Shrub",
+      "shortDescription": "Blackberry and apple-cider vinegar shrub with smoked citrus.",
+      "description": "Our house shrub of blackberries and apple-cider vinegar, served over ice with a wheel of citrus dried and smoked over the hearth.",
+      "price": "259.00",
+      "isVegetarian": true,
+      "isVegan": true,
+      "isGlutenFree": true,
+      "allergens": [],
+      "calories": 110,
+      "prepTimeMinutes": 4,
+      "optionTemplate": "drink"
+    },
+    {
+      "category": "drinks",
+      "slug": "vanilla-cold-brew-latte",
+      "name": "Vanilla Cold Brew Latte",
+      "shortDescription": "18-hour cold brew with vanilla and your choice of milk.",
+      "description": "Single-origin coffee steeped cold for eighteen hours, sweetened lightly with vanilla bean and poured over your choice of milk and ice.",
+      "price": "249.00",
+      "isVegetarian": true,
+      "isGlutenFree": true,
+      "allergens": ["dairy"],
+      "calories": 180,
+      "prepTimeMinutes": 3,
+      "optionGroups": [
+        {
+          "name": "Milk",
+          "selectionType": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            { "name": "Whole milk", "isDefault": true },
+            { "name": "Oat milk", "priceDelta": "40.00" }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "drinks",
+      "slug": "chocolate-freakshake",
+      "name": "Chocolate Freakshake",
+      "shortDescription": "Thick chocolate shake with whipped cream and a brownie crumble.",
+      "description": "An indulgent thick shake of dark chocolate and vanilla gelato, piled with whipped cream, chocolate sauce and crumbled brownie.",
+      "price": "329.00",
+      "isVegetarian": true,
+      "allergens": ["dairy", "gluten", "egg"],
+      "calories": 760,
+      "prepTimeMinutes": 5
+    }
+  ]
+}

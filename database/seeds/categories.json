@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Small Plates",
+    "slug": "small-plates",
+    "description": "Starters made for sharing, straight from the hearth.",
+    "sortOrder": 10
+  },
+  {
+    "name": "Wood-Fired Pizza",
+    "slug": "wood-fired-pizza",
+    "description": "48-hour dough, blistered at 450°C in about ninety seconds.",
+    "sortOrder": 20
+  },
+  {
+    "name": "Fresh Pasta",
+    "slug": "fresh-pasta",
+    "description": "Rolled every morning and finished with good olive oil.",
+    "sortOrder": 30
+  },
+  {
+    "name": "From the Hearth",
+    "slug": "from-the-hearth",
+    "description": "Live-fire grills, tandoor classics and slow-cooked curries.",
+    "sortOrder": 40
+  },
+  {
+    "name": "Salads & Bowls",
+    "slug": "salads-and-bowls",
+    "description": "Bright, crunchy and generous.",
+    "sortOrder": 50
+  },
+  {
+    "name": "Desserts",
+    "slug": "desserts",
+    "description": "A sweet finish, made in-house every day.",
+    "sortOrder": 60
+  },
+  {
+    "name": "Drinks",
+    "slug": "drinks",
+    "description": "House-made coolers, shrubs and coffee.",
+    "sortOrder": 70
+  }
+]

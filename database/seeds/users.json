@@ -1,0 +1,103 @@
+{
+  "_comment": "LOCAL DEVELOPMENT ONLY. These demo accounts and passwords are public in this repository. Never seed them into a production database and never reuse them as real administrator credentials.",
+  "users": [
+    {
+      "email": "admin@ember-olive.test",
+      "password": "EmberAdmin#2026",
+      "fullName": "Meera Kapoor",
+      "phone": "+91 90000 00001",
+      "role": "ADMIN"
+    },
+    {
+      "email": "staff@ember-olive.test",
+      "password": "EmberStaff#2026",
+      "fullName": "Arjun Nair",
+      "phone": "+91 90000 00002",
+      "role": "STAFF"
+    },
+    {
+      "email": "guest@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Asha Rao",
+      "phone": "+91 90000 00003",
+      "role": "CUSTOMER",
+      "addresses": [
+        {
+          "label": "Home",
+          "recipientName": "Asha Rao",
+          "phone": "+91 90000 00003",
+          "line1": "Flat 402, Banyan Residency, North Main Road",
+          "line2": "Koregaon Park",
+          "city": "Pune",
+          "state": "Maharashtra",
+          "postalCode": "411001",
+          "isDefault": true
+        },
+        {
+          "label": "Studio",
+          "recipientName": "Asha Rao",
+          "phone": "+91 90000 00003",
+          "line1": "2nd floor, 18 Lane 5, Kalyani Nagar",
+          "city": "Pune",
+          "state": "Maharashtra",
+          "postalCode": "411006",
+          "isDefault": false
+        }
+      ]
+    },
+    {
+      "email": "rohan@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Rohan Mehta",
+      "phone": "+91 90000 00004",
+      "role": "CUSTOMER",
+      "addresses": [
+        {
+          "label": "Home",
+          "recipientName": "Rohan Mehta",
+          "phone": "+91 90000 00004",
+          "line1": "B-12, Sunshine Towers, Baner Road",
+          "city": "Pune",
+          "state": "Maharashtra",
+          "postalCode": "411045",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "email": "kavya@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Kavya Iyer",
+      "phone": "+91 90000 00005",
+      "role": "CUSTOMER"
+    },
+    {
+      "email": "dev@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Dev Sharma",
+      "phone": "+91 90000 00006",
+      "role": "CUSTOMER"
+    },
+    {
+      "email": "neha@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Neha Kulkarni",
+      "phone": "+91 90000 00007",
+      "role": "CUSTOMER"
+    },
+    {
+      "email": "imran@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Imran Shaikh",
+      "phone": "+91 90000 00008",
+      "role": "CUSTOMER"
+    },
+    {
+      "email": "tara@ember-olive.test",
+      "password": "EmberGuest#2026",
+      "fullName": "Tara Fernandes",
+      "phone": "+91 90000 00009",
+      "role": "CUSTOMER"
+    }
+  ]
+}

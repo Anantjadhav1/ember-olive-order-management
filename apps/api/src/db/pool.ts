@@ -35,7 +35,7 @@ pool.on('connection', (connection) => {
 
 export type Queryable = Pool | PoolConnection;
 export type SqlValue = string | number | bigint | boolean | Date | Buffer | null;
-export type SqlParams = Array<SqlValue | SqlValue[]>;
+export type SqlParams = Array<SqlValue | SqlValue[] | SqlValue[][]>;
 
 /**
  * Runs a SELECT. Values are always passed as `?` placeholders and escaped by the driver;

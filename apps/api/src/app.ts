@@ -5,8 +5,18 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { config } from './config/env.js';
 import { logger } from './config/logger.js';
+import { loadUser } from './middleware/auth.js';
+import { csrfProtection } from './middleware/csrf.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
+import { apiRateLimiter } from './middleware/rate-limit.js';
+import { adminRouter } from './modules/admin/admin.routes.js';
+import { authRouter } from './modules/auth/auth.routes.js';
+import { categoriesRouter } from './modules/categories/categories.routes.js';
+import { configRouter } from './modules/config/config.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import { menuRouter } from './modules/menu/menu.routes.js';
+import { usersRouter } from './modules/users/users.routes.js';
+import { sessionMiddleware } from './session/session.js';
 
 const REQUEST_ID_PATTERN = /^[\w-]{8,64}$/;
 
@@ -62,7 +72,21 @@ export function createApp(): Express {
   app.use(express.json({ limit: '100kb' }));
 
   const api = express.Router();
+  api.use(apiRateLimiter);
+  // Health checks stay cheap: no session lookup.
   api.use('/health', healthRouter);
+
+  // Session -> current user -> CSRF checks, for everything below.
+  api.use(sessionMiddleware);
+  api.use(loadUser);
+  api.use(csrfProtection);
+
+  api.use('/config', configRouter);
+  api.use('/auth', authRouter);
+  api.use('/users', usersRouter);
+  api.use('/categories', categoriesRouter);
+  api.use('/menu', menuRouter);
+  api.use('/admin', adminRouter);
   app.use('/api/v1', api);
 
   app.use(notFoundHandler);

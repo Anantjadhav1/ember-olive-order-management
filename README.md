@@ -17,7 +17,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | Phase | Scope                                            | Status |
 | ----- | ------------------------------------------------ | ------ |
 | 1     | Foundation, design system, landing page, routing | ✅     |
-| 2     | Express API, MySQL schema, auth and security     | ⏳     |
+| 2     | Express API, MySQL schema, auth and security     | ✅     |
 | 3     | Menu, cart, checkout, order tracking             | ⏳     |
 | 4     | Staff and admin dashboards                       | ⏳     |
 | 5     | Motion polish and realtime updates               | ⏳     |
@@ -51,14 +51,48 @@ docs/             Architecture, database, API, testing and deployment notes
 ## Getting started
 
 Prerequisites: Node.js 22.12+ (Node 24 LTS recommended, see `.nvmrc`), npm 10+, and MySQL
-9.7 or 8.4 (via Docker or a local install).
+9.7 LTS or 8.4 LTS.
 
 ```bash
 npm install
-cp .env.example .env        # then set SESSION_SECRET and your database credentials
-npm run db:up               # starts MySQL in Docker on port 3307
+cp .env.example .env        # then set SESSION_SECRET (see the comment in the file)
+```
+
+### 1. Start MySQL (choose one)
+
+**Portable MySQL, no Docker and no admin rights** (used to build this project on Windows):
+
+1. Download the official "Windows (x86, 64-bit), ZIP Archive" from
+   <https://dev.mysql.com/downloads/mysql/> (for example `mysql-9.7.2-winx64.zip`) and extract it
+   into `.local/mysql/` (the whole `.local/` folder is gitignored).
+2. Run `npm run db:local:init` once. It creates a data directory, secures `root` with
+   `MYSQL_ROOT_PASSWORD`, and creates the `ember` user plus the `ember_olive` and
+   `ember_olive_test` databases from your `.env`. MySQL listens on `127.0.0.1:3307` only.
+3. Later sessions: `npm run db:local:start`, `npm run db:local:stop`, `npm run db:local:status`.
+
+**Docker:** `npm run db:up` starts MySQL 9.7 on port 3307 with the same users and databases.
+
+### 2. Create the schema and demo data, then run the app
+
+```bash
+npm run db:migrate          # versioned SQL migrations
+npm run db:seed             # demo users, 48 dishes, promo codes and ~30 days of orders
 npm run dev                 # API on :4000, web on http://localhost:5173
 ```
+
+## Demo accounts
+
+> **Local development only.** These credentials are published in this repository. Never seed
+> them into a production database or reuse them anywhere real.
+
+| Role          | Email                    | Password          |
+| ------------- | ------------------------ | ----------------- |
+| Administrator | `admin@ember-olive.test` | `EmberAdmin#2026` |
+| Staff         | `staff@ember-olive.test` | `EmberStaff#2026` |
+| Customer      | `guest@ember-olive.test` | `EmberGuest#2026` |
+
+More demo customers are listed in [`database/seeds/users.json`](database/seeds/users.json).
+Promo codes to try: `WELCOME10`, `EMBER100`, and `FIREFRIDAY` (expired on purpose).
 
 ## Useful scripts
 
@@ -70,6 +104,14 @@ npm run dev                 # API on :4000, web on http://localhost:5173
 | `npm run lint` / `npm run format` | ESLint / Prettier                             |
 | `npm test`                        | Unit and integration tests in every workspace |
 | `npm run check`                   | Everything above, as CI runs it               |
+| `npm run db:migrate` / `db:seed`  | Apply migrations / load the demo dataset      |
+| `npm run db:reset`                | Drop, migrate and seed (never in production)  |
+
+## Documentation
+
+- [API reference](docs/api.md)
+- [Database design](docs/database.md)
+- [Media credits](docs/media-credits.md)
 
 ## Credits
 

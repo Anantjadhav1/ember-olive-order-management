@@ -1,0 +1,27 @@
+[
+  {
+    "code": "WELCOME10",
+    "description": "10% off your order (up to ₹150) on orders over ₹499.",
+    "discountType": "PERCENT",
+    "discountValue": "10.00",
+    "minSubtotal": "499.00",
+    "maxDiscount": "150.00"
+  },
+  {
+    "code": "EMBER100",
+    "description": "₹100 off orders over ₹999.",
+    "discountType": "FLAT",
+    "discountValue": "100.00",
+    "minSubtotal": "999.00",
+    "maxDiscount": null
+  },
+  {
+    "code": "FIREFRIDAY",
+    "description": "15% off Friday feasts. This campaign has ended (useful for testing).",
+    "discountType": "PERCENT",
+    "discountValue": "15.00",
+    "minSubtotal": "799.00",
+    "maxDiscount": "250.00",
+    "endsDaysAgo": 7
+  }
+]
