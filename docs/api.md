@@ -71,7 +71,30 @@ Base URL: `/api/v1` (the web app proxies it, so browsers call the same origin).
 | DELETE | `/admin/menu-items/:id`              | admin  | archive (hidden from the menu, kept for order history)                |
 | POST   | `/admin/menu-items/:id/restore`      | admin  | un-archive                                                            |
 
-Cart, orders, notifications, the kitchen queue and analytics are added in phases 3 and 4.
+### Cart and orders
+
+| Method | Path                          | Access              | Notes                                                                                                                                                                                                      |
+| ------ | ----------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/cart/quote`                 | public              | `{ items: [{ menuItemId, quantity, optionIds, specialInstructions? }], promoCode? }` → current prices, totals, promo result and per-line issues. No side effects                                           |
+| POST   | `/orders`                     | signed in           | items + `contact` + `delivery` (`{ mode: "saved", addressId }` or `{ mode: "new", address, saveAddress }`) + `paymentMethod` + `idempotencyKey` (UUID). `201`, or `200` with the existing order on a retry |
+| GET    | `/orders`                     | signed in           | the caller's orders, newest first, paginated                                                                                                                                                               |
+| GET    | `/orders/:orderNumber`        | owner, staff, admin | full detail with items, totals, delivery, status history and `allowedTransitions` for the caller. Other customers get `404`                                                                                |
+| POST   | `/orders/:orderNumber/cancel` | owner, staff, admin | `{ reason }`. Customers can only cancel while `PLACED`; otherwise `409 INVALID_TRANSITION`                                                                                                                 |
+
+Order placement errors: `409 CART_CHANGED` (a dish or option became unavailable or invalid,
+with `details[].path = "items.<index>"`), `422 MIN_ORDER_NOT_MET`, and `422` for an invalid promo
+code or someone else's address. Client-supplied prices are ignored: totals are always
+recalculated from the database inside the order transaction.
+
+### Notifications
+
+| Method | Path                      | Access    | Notes                                 |
+| ------ | ------------------------- | --------- | ------------------------------------- |
+| GET    | `/notifications?limit=10` | signed in | `{ items, unreadCount }`              |
+| POST   | `/notifications/read-all` | signed in | marks everything read                 |
+| PATCH  | `/notifications/:id/read` | signed in | own notifications only (`404` others) |
+
+The kitchen queue, status updates for staff and analytics are added in phase 4.
 
 ## Security summary
 

@@ -136,7 +136,7 @@ function toAdmin(row: MenuItemRow, groups: MenuOptionGroupDto[]): AdminMenuItemD
   };
 }
 
-async function loadGroups(
+export async function loadOptionGroups(
   itemIds: number[],
   db: Queryable = pool,
 ): Promise<Map<number, MenuOptionGroupDto[]>> {
@@ -246,14 +246,14 @@ export const menuRepository = {
       [slug],
     );
     if (!row) return null;
-    const groups = await loadGroups([Number(row.id)]);
+    const groups = await loadOptionGroups([Number(row.id)]);
     return toDetail(row, groups.get(Number(row.id)) ?? []);
   },
 
   async findAdminById(id: number, db: Queryable = pool) {
     const row = await selectOne<MenuItemRow>(db, `${ITEM_SELECT} WHERE mi.id = ?`, [id]);
     if (!row) return null;
-    const groups = await loadGroups([Number(row.id)], db);
+    const groups = await loadOptionGroups([Number(row.id)], db);
     return toAdmin(row, groups.get(Number(row.id)) ?? []);
   },
 
@@ -283,7 +283,7 @@ export const menuRepository = {
       `${ITEM_SELECT} ${whereSql} ORDER BY c.sort_order, mi.name LIMIT ? OFFSET ?`,
       [...params, query.pageSize, (query.page - 1) * query.pageSize],
     );
-    const groups = await loadGroups(rows.map((row) => Number(row.id)));
+    const groups = await loadOptionGroups(rows.map((row) => Number(row.id)));
     return {
       items: rows.map((row) => toAdmin(row, groups.get(Number(row.id)) ?? [])),
       total: Number(countRow?.total ?? 0),

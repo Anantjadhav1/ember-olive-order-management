@@ -94,6 +94,7 @@ export function CartDrawer() {
                   quote={quote}
                   isLoading={isPending}
                   freeDeliveryThresholdMinor={config?.freeDeliveryThresholdMinor}
+                  taxRateBps={config?.taxRateBps}
                 />
               )}
               <div className="grid grid-cols-2 gap-3">

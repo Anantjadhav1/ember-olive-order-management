@@ -60,8 +60,11 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <NotificationBell tone={tone} />
-          <AccountMenu tone={tone} />
+          {/* On phones these move into the menu sheet so the cart and menu buttons always fit. */}
+          <div className="hidden items-center gap-1.5 sm:flex sm:gap-2">
+            <NotificationBell tone={tone} />
+            <AccountMenu tone={tone} />
+          </div>
           <CartButton tone={tone} />
           <button
             type="button"

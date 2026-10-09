@@ -18,7 +18,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | ----- | ------------------------------------------------ | ------ |
 | 1     | Foundation, design system, landing page, routing | ✅     |
 | 2     | Express API, MySQL schema, auth and security     | ✅     |
-| 3     | Menu, cart, checkout, order tracking             | ⏳     |
+| 3     | Menu, cart, checkout, order tracking             | ✅     |
 | 4     | Staff and admin dashboards                       | ⏳     |
 | 5     | Motion polish and realtime updates               | ⏳     |
 | 6     | Testing, accessibility, hardening                | ⏳     |

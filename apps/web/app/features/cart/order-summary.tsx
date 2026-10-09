@@ -10,6 +10,8 @@ interface OrderSummaryProps {
   isLoading?: boolean;
   /** Free-delivery threshold, used to draw the progress meter. */
   freeDeliveryThresholdMinor?: number | null;
+  /** Tax rate in basis points, from the API's public config (500 = 5%). */
+  taxRateBps?: number;
   className?: string;
   compact?: boolean;
 }
@@ -20,6 +22,7 @@ export function OrderSummary({
   freeDeliveryThresholdMinor,
   className,
   compact = false,
+  taxRateBps,
 }: OrderSummaryProps) {
   if (!quote) {
     return isLoading ? (
@@ -75,7 +78,9 @@ export function OrderSummary({
           </div>
         ) : null}
         <div className="flex justify-between">
-          <dt className="text-charcoal-600">GST (5%)</dt>
+          <dt className="text-charcoal-600">
+            GST{taxRateBps !== undefined ? ` (${taxRateBps / 100}%)` : ''}
+          </dt>
           <dd className="tabular-nums">{money(totals.taxMinor)}</dd>
         </div>
         <div className="flex justify-between">

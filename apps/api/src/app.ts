@@ -11,10 +11,13 @@ import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 import { apiRateLimiter } from './middleware/rate-limit.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { cartRouter } from './modules/cart/cart.routes.js';
 import { categoriesRouter } from './modules/categories/categories.routes.js';
 import { configRouter } from './modules/config/config.routes.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import { menuRouter } from './modules/menu/menu.routes.js';
+import { notificationsRouter } from './modules/notifications/notifications.routes.js';
+import { ordersRouter } from './modules/orders/orders.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { sessionMiddleware } from './session/session.js';
 
@@ -86,6 +89,9 @@ export function createApp(): Express {
   api.use('/users', usersRouter);
   api.use('/categories', categoriesRouter);
   api.use('/menu', menuRouter);
+  api.use('/cart', cartRouter);
+  api.use('/orders', ordersRouter);
+  api.use('/notifications', notificationsRouter);
   api.use('/admin', adminRouter);
   app.use('/api/v1', api);
 

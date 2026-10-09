@@ -65,7 +65,7 @@ const envSchema = z
     TAX_RATE_BPS: z.coerce.number().int().min(0).max(5_000).default(500),
     DELIVERY_FEE_MINOR: z.coerce.number().int().min(0).default(4_900),
     FREE_DELIVERY_THRESHOLD_MINOR: optionalMinor,
-    MIN_ORDER_SUBTOTAL_MINOR: z.coerce.number().int().min(0).default(19_900),
+    MIN_ORDER_SUBTOTAL_MINOR: z.coerce.number().int().min(0).default(29_900),
     ESTIMATED_DELIVERY_MINUTES: z.coerce.number().int().min(5).max(240).default(35),
 
     RATE_LIMIT_AUTH_MAX: z.coerce.number().int().min(1).default(20),

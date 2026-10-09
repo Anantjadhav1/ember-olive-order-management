@@ -33,7 +33,7 @@ export function Wordmark({
   return (
     <span
       className={cn(
-        'font-display text-[1.15rem] leading-none tracking-[0.08em] whitespace-nowrap',
+        'font-display text-[0.95rem] leading-none tracking-[0.04em] whitespace-nowrap xs:text-[1.05rem] sm:text-[1.15rem] sm:tracking-[0.08em]',
         tone === 'dark' ? 'text-charcoal-950' : 'text-ivory',
         className,
       )}

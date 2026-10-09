@@ -1,9 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, LogOut } from 'lucide-react';
 import { Link } from 'react-router';
 import { Logo } from '~/components/brand/logo';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '~/components/ui/sheet';
 import { NAV_LINKS, SITE } from '~/content/site';
 import { useSession } from '~/features/auth/session';
+import { useLogout } from '~/features/auth/use-logout';
 import { useAppDispatch, useAppSelector } from '~/store';
 import { selectMobileNavOpen, setMobileNavOpen } from '~/store/ui-slice';
 
@@ -11,6 +12,7 @@ export function MobileNav() {
   const open = useAppSelector(selectMobileNavOpen);
   const dispatch = useAppDispatch();
   const { user, isStaff } = useSession();
+  const logout = useLogout();
   const close = () => dispatch(setMobileNavOpen(false));
 
   const links = [
@@ -54,6 +56,19 @@ export function MobileNav() {
               ))}
             </ul>
           </nav>
+          {user ? (
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                logout.mutate();
+              }}
+              className="mb-6 inline-flex items-center gap-2 self-start rounded-full border border-ivory/25 px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:bg-ivory/10"
+            >
+              <LogOut className="size-4" aria-hidden="true" /> Sign out
+              <span className="sr-only"> of {user.email}</span>
+            </button>
+          ) : null}
           <p className="text-sm text-ivory/60">
             {SITE.address.line1}, {SITE.address.city} · <span className="italic">demo address</span>
           </p>
