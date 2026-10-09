@@ -12,6 +12,7 @@ import { menuItemQuery, menuListQuery } from '~/features/menu/queries';
 import { serverFetcher } from '~/lib/api/api.server';
 import { isApiError } from '~/lib/api/errors';
 import { money } from '~/lib/format';
+import { useViewTransitionTarget } from '~/hooks/use-view-transition-target';
 import { dishImage } from '~/lib/media';
 import { createServerQueryClient } from '~/lib/query-client';
 import type { Route } from './+types/menu-item';
@@ -75,6 +76,7 @@ function Related({ categorySlug, currentId }: { categorySlug: string; currentId:
 function DishPage() {
   const { slug = '' } = useParams();
   const { data: item, isPending, isError, error, refetch } = useQuery(menuItemQuery(slug));
+  const morphing = useViewTransitionTarget(`/menu/${slug}`);
 
   if (isPending) {
     return (
@@ -102,18 +104,22 @@ function DishPage() {
       <div className="container-page pt-8 pb-section">
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-charcoal-600">
-            <li>
-              <Link to="/menu" className="hover:text-charcoal-950">
+            <li className="flex items-center gap-1.5">
+              <Link to="/menu" viewTransition className="hover:text-charcoal-950">
                 Menu
               </Link>
+              <ChevronRight className="size-3.5" aria-hidden="true" />
             </li>
-            <ChevronRight className="size-3.5" aria-hidden="true" />
-            <li>
-              <Link to={`/menu?category=${item.category.slug}`} className="hover:text-charcoal-950">
+            <li className="flex items-center gap-1.5">
+              <Link
+                to={`/menu?category=${item.category.slug}`}
+                viewTransition
+                className="hover:text-charcoal-950"
+              >
                 {item.category.name}
               </Link>
+              <ChevronRight className="size-3.5" aria-hidden="true" />
             </li>
-            <ChevronRight className="size-3.5" aria-hidden="true" />
             <li aria-current="page" className="font-semibold text-charcoal-950">
               {item.name}
             </li>
@@ -122,12 +128,16 @@ function DishPage() {
 
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
+            // When the photo morphs in from a menu card, the view transition is the entrance.
+            initial={morphing ? false : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:sticky lg:top-28 lg:self-start"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand shadow-lift">
+            <div
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand shadow-lift"
+              style={morphing ? { viewTransitionName: 'dish-photo' } : undefined}
+            >
               {image ? (
                 <img
                   src={image.src}

@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 import { useSession } from '~/features/auth/session';
+import { useRealtimeStatus } from '~/features/orders/realtime';
 import { apiGet, apiSend } from '~/lib/api/client';
 import { queryKeys } from '~/lib/api/query-keys';
 import { formatRelativeTime } from '~/lib/format';
@@ -24,12 +25,15 @@ interface NotificationList {
 /** In-app notifications (order status changes). Refreshed by realtime events. */
 export function NotificationBell({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   const { user } = useSession();
+  const realtime = useRealtimeStatus();
   const queryClient = useQueryClient();
   const { data } = useQuery({
     queryKey: queryKeys.notifications,
     queryFn: () => apiGet<NotificationList>('/notifications?limit=8'),
     enabled: Boolean(user),
     staleTime: 60_000,
+    // Socket events refresh this instantly; poll only while the live connection is down.
+    refetchInterval: realtime === 'connected' ? false : 60_000,
   });
   const markAllRead = useMutation({
     mutationFn: () => apiSend<void>('POST', '/notifications/read-all'),

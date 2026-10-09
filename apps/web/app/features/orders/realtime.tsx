@@ -1,7 +1,11 @@
-import { ORDER_STATUS_META, type OrderRealtimeEvent } from '@ember-olive/shared';
+import {
+  ORDER_STATUS_META,
+  type OrderRealtimeEvent,
+  type RealtimeServerEvents,
+} from '@ember-olive/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useSyncExternalStore } from 'react';
-import { io } from 'socket.io-client';
+import { io, type Socket } from 'socket.io-client';
 import { toast } from 'sonner';
 import { useSession } from '~/features/auth/session';
 import { queryKeys } from '~/lib/api/query-keys';
@@ -32,6 +36,10 @@ export function useRealtimeStatus(): RealtimeStatus {
  * user's private room (and the staff room for STAFF/ADMIN), so nobody can listen to
  * another customer's orders. Events are only notifications: on every event (and after
  * every reconnect) we invalidate the affected queries and refetch authoritative data.
+ *
+ * When the server closes the connection itself (sign-out in another tab, a password
+ * change, or an administrator changing this account's access) the session is re-checked,
+ * so the interface reflects the new state instead of silently going stale.
  */
 export function RealtimeBridge() {
   const { user, isStaff } = useSession();
@@ -44,7 +52,7 @@ export function RealtimeBridge() {
       return;
     }
     setStatus('connecting');
-    const socket = io({
+    const socket: Socket<RealtimeServerEvents> = io({
       path: '/socket.io',
       withCredentials: true,
       transports: ['websocket', 'polling'],
@@ -56,6 +64,9 @@ export function RealtimeBridge() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.notifications });
       if (isStaff) void queryClient.invalidateQueries({ queryKey: queryKeys.staff.all });
     };
+    const recheckSession = () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.session });
+    };
 
     socket.on('connect', () => {
       setStatus('connected');
@@ -63,8 +74,14 @@ export function RealtimeBridge() {
       if (hasConnectedBefore) refreshOrders();
       hasConnectedBefore = true;
     });
-    socket.on('disconnect', () => setStatus('disconnected'));
-    socket.on('connect_error', () => setStatus('disconnected'));
+    socket.on('disconnect', (reason) => {
+      setStatus('disconnected');
+      if (reason === 'io server disconnect') recheckSession();
+    });
+    socket.on('connect_error', (error) => {
+      setStatus('disconnected');
+      if (error.message === 'UNAUTHORIZED') recheckSession();
+    });
 
     socket.on('order:updated', (event: OrderRealtimeEvent) => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.orders.detail(event.orderNumber) });
@@ -83,6 +100,10 @@ export function RealtimeBridge() {
       toast.success(`New order ${event.orderNumber}`, {
         description: 'It is waiting for confirmation.',
       });
+    });
+
+    socket.on('notification:created', () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.notifications });
     });
 
     return () => {

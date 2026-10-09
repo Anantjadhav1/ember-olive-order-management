@@ -346,7 +346,35 @@
   }
 }
 
+/*
+ * Route changes use the View Transitions API (React Router's `viewTransition` links):
+ * pages cross-fade, the header stays in place, and a dish photo morphs from its menu card
+ * into the dish page. Browsers without support simply navigate.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-quart);
+}
+::view-transition-group(dish-photo) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-out-expo);
+  border-radius: 1rem;
+  overflow: clip;
+}
+::view-transition-old(dish-photo),
+::view-transition-new(dish-photo) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   ::before,
   ::after {

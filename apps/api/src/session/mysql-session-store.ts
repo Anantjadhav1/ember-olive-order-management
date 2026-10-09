@@ -1,6 +1,7 @@
 import session, { type SessionData } from 'express-session';
 import type { Pool } from 'mysql2/promise';
 import { run, select, selectOne } from '../db/pool.js';
+import { domainEvents } from '../realtime/events.js';
 
 type Callback = (error?: unknown) => void;
 
@@ -65,7 +66,11 @@ export class MySqlSessionStore extends session.Store {
 
   override destroy(sid: string, callback?: Callback) {
     run(this.db, 'DELETE FROM sessions WHERE session_id = ?', [sid])
-      .then(() => callback?.())
+      .then(() => {
+        // Lets the realtime layer close sockets that were opened with this session.
+        domainEvents.emit('session:ended', { sid });
+        callback?.();
+      })
       .catch((error: unknown) => callback?.(error));
   }
 
@@ -79,6 +84,7 @@ export class MySqlSessionStore extends session.Store {
     } else {
       await run(this.db, 'DELETE FROM sessions WHERE user_id = ?', [userId]);
     }
+    domainEvents.emit('user:sessions-revoked', { userId, exceptSid });
   }
 
   async countForUser(userId: number) {

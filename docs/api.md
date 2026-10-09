@@ -109,6 +109,34 @@ recalculated from the database inside the order transaction.
 | POST   | `/notifications/read-all` | signed in | marks everything read                 |
 | PATCH  | `/notifications/:id/read` | signed in | own notifications only (`404` others) |
 
+## Realtime (Socket.IO)
+
+The API serves Socket.IO on `/socket.io` (proxied by the web server, so the browser stays on
+one origin). Realtime is an optimisation: every screen also polls, so nothing breaks when the
+connection is down.
+
+- **Authentication.** The handshake carries the same HttpOnly session cookie as REST calls.
+  Only signed-in, active users can connect; anonymous handshakes fail with `UNAUTHORIZED`.
+- **Origin check.** WebSocket handshakes from origins outside `WEB_ORIGIN` are refused
+  (CORS does not cover WebSockets, so this blocks cross-site WebSocket hijacking).
+- **Rooms.** Each socket joins `user:{id}`; STAFF and ADMIN also join `staff`. A customer can
+  only ever receive events about their own orders.
+- **Revocation.** Signing out, changing a password or an administrator changing someone's
+  access closes the affected sockets immediately; a sweep every five minutes closes sockets
+  whose session expired.
+- **Payloads.** Events say _what_ changed, never personal data. Clients refetch over REST.
+  Clients never emit events, and the server accepts at most 4 KB per message.
+
+| Event                  | Room(s)                 | Payload                                              |
+| ---------------------- | ----------------------- | ---------------------------------------------------- |
+| `order:created`        | `staff`                 | `{ orderNumber, status, previousStatus, updatedAt }` |
+| `order:updated`        | `user:{owner}`, `staff` | `{ orderNumber, status, previousStatus, updatedAt }` |
+| `notification:created` | `user:{id}`             | none                                                 |
+
+Events are published only after the database transaction commits (see
+`apps/api/src/realtime/events.ts`), so a client that refetches always sees the new state.
+A single API process is assumed; running several would need the Socket.IO Redis adapter.
+
 ## Security summary
 
 - Sessions are stored in MySQL; the cookie is `HttpOnly`, `SameSite=Lax` and `Secure` in production.

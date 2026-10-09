@@ -2,6 +2,7 @@ import type { MenuItemSummaryDto } from '@ember-olive/shared';
 import { ChefHat } from 'lucide-react';
 import type * as React from 'react';
 import { Link } from 'react-router';
+import { useViewTransitionTarget } from '~/hooks/use-view-transition-target';
 import { money } from '~/lib/format';
 import { dishImage } from '~/lib/media';
 import { cn } from '~/lib/utils';
@@ -30,6 +31,8 @@ export function DishCard({
   const image = dishImage(item.imageUrl, sizes);
   const href = `/menu/${item.slug}`;
   const soldOut = !item.isAvailable;
+  // Only the card being opened carries the shared name, so its photo morphs into the page.
+  const opening = useViewTransitionTarget(href);
 
   return (
     <article
@@ -47,6 +50,7 @@ export function DishCard({
           'aspect-[4/3]',
           variant === 'feature' && 'lg:w-[58%] lg:shrink-0 lg:self-center',
         )}
+        style={opening ? { viewTransitionName: 'dish-photo' } : undefined}
       >
         {image ? (
           <img
@@ -106,6 +110,7 @@ export function DishCard({
           <Link
             to={href}
             prefetch="intent"
+            viewTransition
             className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-ring"
           >
             {item.name}

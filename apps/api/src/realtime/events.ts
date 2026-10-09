@@ -14,6 +14,10 @@ interface DomainEvents {
   'order:created': [OrderChange];
   'order:updated': [OrderChange];
   'notification:created': [{ userId: number }];
+  /** A single session was signed out or regenerated. */
+  'session:ended': [{ sid: string }];
+  /** Some or all of a user's sessions were revoked (password change, access change). */
+  'user:sessions-revoked': [{ userId: number; exceptSid?: string }];
 }
 
 /**

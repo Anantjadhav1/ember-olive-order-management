@@ -321,3 +321,16 @@ export interface OrderRealtimeEvent {
   previousStatus: OrderStatus | null;
   updatedAt: string;
 }
+
+/**
+ * Events the server pushes over Socket.IO. They only announce that something changed;
+ * clients refetch the authoritative data over REST. Clients never emit events.
+ */
+export interface RealtimeServerEvents {
+  /** To the staff room: a customer placed an order. */
+  'order:created': (event: OrderRealtimeEvent) => void;
+  /** To the owner's room and the staff room: an order moved to a new status. */
+  'order:updated': (event: OrderRealtimeEvent) => void;
+  /** To the owner's room: a new notification is waiting. */
+  'notification:created': () => void;
+}

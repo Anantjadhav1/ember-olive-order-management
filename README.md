@@ -20,7 +20,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | 2     | Express API, MySQL schema, auth and security     | ✅     |
 | 3     | Menu, cart, checkout, order tracking             | ✅     |
 | 4     | Staff and admin dashboards                       | ✅     |
-| 5     | Motion polish and realtime updates               | ⏳     |
+| 5     | Motion polish and realtime updates               | ✅     |
 | 6     | Testing, accessibility, hardening                | ⏳     |
 | 7     | Docker, CI, documentation                        | ⏳     |
 
@@ -95,6 +95,19 @@ npm run dev                 # API on :4000, web on http://localhost:5173
 
 More demo customers are listed in [`database/seeds/users.json`](database/seeds/users.json).
 Promo codes to try: `WELCOME10`, `EMBER100`, and `FIREFRIDAY` (expired on purpose).
+
+## Live updates and motion
+
+- **Realtime.** Signed-in browsers hold a Socket.IO connection authenticated by the session
+  cookie. New orders appear on the kitchen board and staff dashboards instantly, and customers
+  see their tracking page move as the kitchen works. If the connection drops, pages fall back
+  to polling and show "Offline · polling". Details: [docs/api.md](docs/api.md#realtime-socketio).
+- **Motion.** The landing page uses GSAP ScrollTrigger and SplitText with Lenis smooth
+  scrolling (desktop pointers only); components use Motion for React; route changes use the
+  View Transitions API, so a dish photo morphs from its menu card into the dish page.
+- **Reduced motion.** With `prefers-reduced-motion: reduce`, smooth scrolling, scroll
+  animations, view transitions and the hero slideshow are switched off and content is shown
+  in its final state.
 
 ## Operations workspace (`/admin`)
 

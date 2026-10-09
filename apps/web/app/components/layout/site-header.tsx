@@ -23,6 +23,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   return (
     <header
+      // Its own view-transition layer: the header stays put while the page cross-fades.
+      style={{ viewTransitionName: 'site-header' }}
       className={cn(
         'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,color] duration-500 ease-out-quart',
         solid
@@ -31,7 +33,12 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       )}
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
-        <Link to="/" aria-label="EMBER & OLIVE, home" className="shrink-0 rounded-md">
+        <Link
+          to="/"
+          viewTransition
+          aria-label="EMBER & OLIVE, home"
+          className="shrink-0 rounded-md"
+        >
           <Logo tone={tone} />
         </Link>
 
@@ -41,6 +48,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <li key={link.to}>
                 <NavLink
                   to={link.to}
+                  viewTransition
                   end={link.to === '/menu'}
                   className={({ isActive }) =>
                     cn(
