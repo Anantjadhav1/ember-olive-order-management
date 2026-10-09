@@ -33,6 +33,7 @@
     "db:down": "docker compose down",
     "db:local:init": "node scripts/db/local-mysql.mjs init",
     "db:local:start": "node scripts/db/local-mysql.mjs start",
+    "db:local:run": "node scripts/db/local-mysql.mjs run",
     "db:local:stop": "node scripts/db/local-mysql.mjs stop",
     "db:local:status": "node scripts/db/local-mysql.mjs status",
     "db:migrate": "npm run db:migrate -w @ember-olive/api",

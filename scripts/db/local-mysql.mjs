@@ -4,6 +4,7 @@
  *
  *   node scripts/db/local-mysql.mjs init     # first run: initialise data dir, users and databases
  *   node scripts/db/local-mysql.mjs start    # start the server in the background
+ *   node scripts/db/local-mysql.mjs run      # run it in the foreground (Ctrl+C to stop)
  *   node scripts/db/local-mysql.mjs stop     # clean shutdown
  *   node scripts/db/local-mysql.mjs status
  *
@@ -124,6 +125,22 @@ async function start() {
   console.log(`MySQL running on 127.0.0.1:${PORT} (pid ${child.pid}).`);
 }
 
+/** Foreground mode: useful in a dedicated terminal tab, or where detached processes get reaped. */
+async function run() {
+  if (await portOpen()) {
+    console.log(`Something is already listening on 127.0.0.1:${PORT}.`);
+    return;
+  }
+  if (!fs.existsSync(DATA_DIR)) throw new Error('No data directory yet. Run "init" first.');
+  writeConfig();
+  console.log(`MySQL running on 127.0.0.1:${PORT}. Press Ctrl+C to stop.`);
+  const child = spawn(mysqld, [`--defaults-file=${CONFIG_FILE}`], {
+    stdio: 'inherit',
+    windowsHide: true,
+  });
+  await new Promise((resolve) => child.on('exit', resolve));
+}
+
 async function rootConnection(password = ROOT_PASSWORD) {
   return mysql.createConnection({
     host: '127.0.0.1',
@@ -205,9 +222,9 @@ async function status() {
 }
 
 const command = process.argv[2] ?? 'status';
-const commands = { init, start, stop, status };
+const commands = { init, start, run, stop, status };
 if (!(command in commands)) {
-  console.error(`Unknown command "${command}". Use init, start, stop or status.`);
+  console.error(`Unknown command "${command}". Use init, start, run, stop or status.`);
   process.exit(1);
 }
 commands[command]().catch((error) => {

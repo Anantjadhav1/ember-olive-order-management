@@ -2,6 +2,7 @@ import { isStaffRole, type Role, type SessionDto } from '@ember-olive/shared';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { redirect } from 'react-router';
 import { fetchSession } from '~/lib/api/client';
+import { isApiError } from '~/lib/api/errors';
 import { queryKeys } from '~/lib/api/query-keys';
 import { getQueryClient } from '~/lib/query-client';
 
@@ -39,7 +40,9 @@ export async function requireSession(
   let session: SessionDto;
   try {
     session = await queryClient.ensureQueryData(sessionQueryOptions);
-  } catch {
+  } catch (error) {
+    // An outage is not the same as being signed out: show the error instead of a login page.
+    if (isApiError(error) && (error.status === 0 || error.status >= 500)) throw error;
     session = { user: null, csrfToken: null };
   }
   const url = new URL(request.url);

@@ -71,6 +71,21 @@ Base URL: `/api/v1` (the web app proxies it, so browsers call the same origin).
 | DELETE | `/admin/menu-items/:id`              | admin  | archive (hidden from the menu, kept for order history)                |
 | POST   | `/admin/menu-items/:id/restore`      | admin  | un-archive                                                            |
 
+#### Orders, analytics and team
+
+| Method | Path                                | Access | Notes                                                                                                                                                  |
+| ------ | ----------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET    | `/admin/orders`                     | staff  | `status` (one status, a comma list, or `ACTIVE`), `search` (order number, customer name or phone), `from`/`to` (restaurant dates), `sort`, pagination  |
+| GET    | `/admin/orders/board`               | staff  | every active order, oldest first, with items, options and notes, for the kitchen board                                                                 |
+| GET    | `/admin/orders/:orderNumber`        | staff  | full detail including customer contact, history with actors and `allowedTransitions` for the caller                                                    |
+| PATCH  | `/admin/orders/:orderNumber/status` | staff  | `{ status, note? }`. Only the next step or `CANCELLED` (with a note) are accepted, per role; otherwise `409 INVALID_TRANSITION`. Runs under a row lock |
+| GET    | `/admin/dashboard?range=7d`         | staff  | `today`, `7d` or `30d`: live counts, totals, orders per day, status mix, popular dishes, recent activity. Revenue fields are `null` for STAFF          |
+| GET    | `/admin/users`                      | admin  | `search`, `role`, pagination; includes order counts and last sign-in                                                                                   |
+| PATCH  | `/admin/users/:id`                  | admin  | `{ role?, isActive? }`. Signs the user out everywhere. Changing your own access returns `409 SELF_CHANGE`                                              |
+
+Day boundaries for the dashboard and the date filters use the restaurant's time zone
+(`RESTAURANT_UTC_OFFSET_MINUTES`, IST by default).
+
 ### Cart and orders
 
 | Method | Path                          | Access              | Notes                                                                                                                                                                                                      |
@@ -93,8 +108,6 @@ recalculated from the database inside the order transaction.
 | GET    | `/notifications?limit=10` | signed in | `{ items, unreadCount }`              |
 | POST   | `/notifications/read-all` | signed in | marks everything read                 |
 | PATCH  | `/notifications/:id/read` | signed in | own notifications only (`404` others) |
-
-The kitchen queue, status updates for staff and analytics are added in phase 4.
 
 ## Security summary
 

@@ -42,6 +42,18 @@ export function toUserDto(user: UserRecord): UserDto {
   };
 }
 
+const ADMIN_COLUMNS = `u.id, u.email, u.password_hash, u.full_name, u.phone, u.role, u.is_active,
+  u.last_login_at, u.created_at, (SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id) AS order_count`;
+
+function toAdminDto(row: UserRow & { order_count: number }): AdminUserDto {
+  return {
+    ...toUserDto(toRecord(row)),
+    isActive: Boolean(row.is_active),
+    lastLoginAt: row.last_login_at ? row.last_login_at.toISOString() : null,
+    orderCount: Number(row.order_count),
+  };
+}
+
 const USER_COLUMNS =
   'id, email, password_hash, full_name, phone, role, is_active, last_login_at, created_at';
 
@@ -114,20 +126,22 @@ export const usersRepository = {
     );
     const rows = await select<UserRow & { order_count: number }>(
       pool,
-      `SELECT u.id, u.email, u.password_hash, u.full_name, u.phone, u.role, u.is_active, u.last_login_at, u.created_at,
-              (SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id) AS order_count
+      `SELECT ${ADMIN_COLUMNS}
          FROM users u ${whereSql}
         ORDER BY FIELD(u.role, 'ADMIN', 'STAFF', 'CUSTOMER'), u.full_name
         LIMIT ? OFFSET ?`,
       [...params, filters.pageSize, (filters.page - 1) * filters.pageSize],
     );
-    const users: AdminUserDto[] = rows.map((row) => ({
-      ...toUserDto(toRecord(row)),
-      isActive: Boolean(row.is_active),
-      lastLoginAt: row.last_login_at ? row.last_login_at.toISOString() : null,
-      orderCount: Number(row.order_count),
-    }));
-    return { users, total: Number(countRow?.total ?? 0) };
+    return { users: rows.map(toAdminDto), total: Number(countRow?.total ?? 0) };
+  },
+
+  async findAdminById(id: number) {
+    const row = await selectOne<UserRow & { order_count: number }>(
+      pool,
+      `SELECT ${ADMIN_COLUMNS} FROM users u WHERE u.id = ?`,
+      [id],
+    );
+    return row ? toAdminDto(row) : null;
   },
 
   async updateAccess(id: number, changes: { role?: Role; isActive?: boolean }) {

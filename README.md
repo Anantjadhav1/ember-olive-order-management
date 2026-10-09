@@ -19,7 +19,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | 1     | Foundation, design system, landing page, routing | ✅     |
 | 2     | Express API, MySQL schema, auth and security     | ✅     |
 | 3     | Menu, cart, checkout, order tracking             | ✅     |
-| 4     | Staff and admin dashboards                       | ⏳     |
+| 4     | Staff and admin dashboards                       | ✅     |
 | 5     | Motion polish and realtime updates               | ⏳     |
 | 6     | Testing, accessibility, hardening                | ⏳     |
 | 7     | Docker, CI, documentation                        | ⏳     |
@@ -69,6 +69,8 @@ cp .env.example .env        # then set SESSION_SECRET (see the comment in the fi
    `MYSQL_ROOT_PASSWORD`, and creates the `ember` user plus the `ember_olive` and
    `ember_olive_test` databases from your `.env`. MySQL listens on `127.0.0.1:3307` only.
 3. Later sessions: `npm run db:local:start`, `npm run db:local:stop`, `npm run db:local:status`.
+   If background processes get closed on your machine, keep `npm run db:local:run` open in its
+   own terminal instead (it runs MySQL in the foreground; Ctrl+C stops it cleanly).
 
 **Docker:** `npm run db:up` starts MySQL 9.7 on port 3307 with the same users and databases.
 
@@ -93,6 +95,23 @@ npm run dev                 # API on :4000, web on http://localhost:5173
 
 More demo customers are listed in [`database/seeds/users.json`](database/seeds/users.json).
 Promo codes to try: `WELCOME10`, `EMBER100`, and `FIREFRIDAY` (expired on purpose).
+
+## Operations workspace (`/admin`)
+
+Staff and administrators sign in with the accounts above and land on `/admin`.
+
+| Page          | Staff                                       | Administrator                                        |
+| ------------- | ------------------------------------------- | ---------------------------------------------------- |
+| Dashboard     | live counts, orders per day, popular dishes | the same, plus revenue and average order value       |
+| Orders        | filter, search and advance any order        | the same                                             |
+| Kitchen board | one column per stage, slow tickets flagged  | the same                                             |
+| Menu          | mark dishes sold out or available again     | create, edit, archive and restore dishes and options |
+| Categories    | –                                           | create, edit, hide and delete empty categories       |
+| Team          | –                                           | change roles, deactivate accounts                    |
+
+Every rule is enforced by the API: hidden buttons are only a convenience. Status changes
+follow the order flow (`PLACED → CONFIRMED → PREPARING → READY → OUT_FOR_DELIVERY →
+DELIVERED`), and cancelling requires a reason that the customer sees.
 
 ## Useful scripts
 

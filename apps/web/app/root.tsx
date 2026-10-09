@@ -21,6 +21,7 @@ import { Toaster } from './components/ui/toaster';
 import { CartPersistence } from './features/cart/cart-persistence';
 import { RealtimeBridge } from './features/orders/realtime';
 import { useNonce } from './lib/nonce';
+import { isApiError } from './lib/api/errors';
 import { getQueryClient } from './lib/query-client';
 import { makeStore } from './store';
 import './app.css';
@@ -90,6 +91,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     } else {
       title = error.statusText || title;
     }
+  } else if (isApiError(error)) {
+    // API errors carry friendly, safe messages (e.g. the service is unreachable).
+    status = error.status || 503;
+    title = error.status === 0 || error.status >= 500 ? 'We can’t reach the kitchen' : title;
+    message = error.message;
   } else if (import.meta.env.DEV && error instanceof Error) {
     message = error.message;
   }

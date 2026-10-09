@@ -67,6 +67,8 @@ const envSchema = z
     FREE_DELIVERY_THRESHOLD_MINOR: optionalMinor,
     MIN_ORDER_SUBTOTAL_MINOR: z.coerce.number().int().min(0).default(29_900),
     ESTIMATED_DELIVERY_MINUTES: z.coerce.number().int().min(5).max(240).default(35),
+    /** The restaurant's UTC offset, used for "today" and daily dashboard buckets (IST = 330). */
+    RESTAURANT_UTC_OFFSET_MINUTES: z.coerce.number().int().min(-720).max(840).default(330),
 
     RATE_LIMIT_AUTH_MAX: z.coerce.number().int().min(1).default(20),
     RATE_LIMIT_API_MAX: z.coerce.number().int().min(10).default(600),
@@ -133,6 +135,7 @@ export const config = {
     minOrderSubtotalMinor: env.MIN_ORDER_SUBTOTAL_MINOR,
     estimatedDeliveryMinutes: env.ESTIMATED_DELIVERY_MINUTES,
   },
+  restaurantUtcOffsetMinutes: env.RESTAURANT_UTC_OFFSET_MINUTES,
   rateLimit: {
     authMax: isTest ? 1_000 : env.RATE_LIMIT_AUTH_MAX,
     apiMax: isTest ? 100_000 : env.RATE_LIMIT_API_MAX,
