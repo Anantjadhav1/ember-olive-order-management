@@ -1,0 +1,52 @@
+{
+  "name": "ember-olive-order-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EMBER & OLIVE: a full-stack restaurant ordering and order management platform.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @ember-olive/api",
+    "dev:web": "npm run dev -w @ember-olive/web",
+    "build": "npm run build -w @ember-olive/shared && npm run build -w @ember-olive/api && npm run build -w @ember-olive/web",
+    "start": "concurrently -k -n api,web -c magenta,cyan \"npm:start -w @ember-olive/api\" \"npm:start -w @ember-olive/web\"",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "test:shared": "npm run test -w @ember-olive/shared",
+    "test:api": "npm run test -w @ember-olive/api",
+    "test:web": "npm run test -w @ember-olive/web",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w @ember-olive/api",
+    "db:seed": "npm run db:seed -w @ember-olive/api",
+    "db:reset": "npm run db:reset -w @ember-olive/api",
+    "db:status": "npm run db:status -w @ember-olive/api"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.0",
+    "concurrently": "^10.0.6",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.9",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.1"
+  }
+}

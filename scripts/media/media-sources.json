@@ -1,0 +1,96 @@
+{
+  "license": "Unsplash License (https://unsplash.com/license): free to use, including commercially, without permission or attribution. Credits are kept here as good practice.",
+  "source": "https://images.unsplash.com",
+  "dishSizes": [
+    {
+      "suffix": "600",
+      "w": 600,
+      "h": 450,
+      "q": 66
+    },
+    {
+      "suffix": "1100",
+      "w": 1100,
+      "h": 825,
+      "q": 62
+    }
+  ],
+  "editorialSizes": [
+    {
+      "suffix": "900",
+      "w": 900,
+      "q": 60
+    },
+    {
+      "suffix": "1600",
+      "w": 1600,
+      "q": 56
+    }
+  ],
+  "dishes": {
+    "heirloom-tomato-bruschetta": "1572695157366-5e585ab2b69f",
+    "smoked-salmon-avocado-crostini": "1625938145744-e380515399bf",
+    "lamb-kofta-meatballs": "1529042410759-befb1204b468",
+    "crispy-falafel-tahini": "1593001874117-c99c800e3eb8",
+    "fire-roasted-pumpkin-soup": "1476718406336-bb5a9690ee2a",
+    "charred-vegetable-dumplings": "1534422298391-e4f8c172dddb",
+    "smoked-potato-samosas": "1601050690597-df0568f70950",
+    "garlic-butter-prawns": "1565680018434-b513d5e5fd47",
+    "buttermilk-chicken-bites": "1562967914-608f82629710",
+    "margherita-dop": "1574071318508-1cdbab80d002",
+    "burrata-wild-greens-pizza": "1593560708920-61dd98c46a4e",
+    "diavola-chicken-pepperoni": "1506354666786-959d6d497f1a",
+    "smoked-chicken-caramelised-onion": "1565299624946-b28f40a0ae38",
+    "truffle-mushroom-bianca": "1588315029754-2dd089d39a1a",
+    "kalamata-olive-heirloom-tomato": "1585238342024-78d387f4a707",
+    "penne-arrabbiata": "1621996346565-e3dbc646d9a9",
+    "chilli-prawn-linguine": "1563379926898-05f4575a45d8",
+    "lamb-ragu-pappardelle": "1611270629569-8b357cb88da9",
+    "porcini-beef-fettuccine": "1551183053-bf91a1d81141",
+    "smoked-chicken-carbonara": "1612874742237-6526221588e3",
+    "basil-pesto-farfalle": "1473093295043-cdd812d0e601",
+    "baked-lasagna-al-forno": "1574894709920-11b28e7367e3",
+    "tomahawk-ribeye-for-two": "1615937657715-bc7b4b7962c1",
+    "sliced-picanha": "1558030006-450675393462",
+    "smoked-lamb-ribs": "1544025162-d76694265947",
+    "hearth-mixed-grill": "1555939594-58d7cb561ad1",
+    "tandoor-chicken-tikka": "1599487488170-d11ec9c172f0",
+    "lemon-herb-chicken": "1532550907401-a500c9a57435",
+    "cedar-smoked-salmon": "1519708227418-c8fd9a32b7a2",
+    "smoked-butter-chicken": "1603894584373-5ac82b2ae398",
+    "dum-lamb-biryani": "1631515243349-e0cb75fb8d3a",
+    "paneer-makhani-garlic-naan": "1565557623262-b51c2513a641",
+    "charred-chicken-cobb-bowl": "1546069901-ba9599a7e63c",
+    "mezze-grain-bowl": "1512621776951-a57141f2eefd",
+    "village-greek-salad": "1540189549336-e6e99c3679fe",
+    "heirloom-caprese": "1623855244183-52fd8d3ce2f7",
+    "pomegranate-avocado-salad": "1511690743698-d9d85f2fbf38",
+    "ember-caesar": "1550304943-4f24f54ddde9",
+    "espresso-tiramisu": "1571877227200-a0d98ea607e9",
+    "dark-chocolate-brownie": "1606313564200-e75d5e30476c",
+    "raspberry-cream-torte": "1565958011703-44f9829ba187",
+    "strawberry-panna-cotta": "1488477181946-6428a0291777",
+    "salted-caramel-affogato": "1551024506-0bccd828d307",
+    "strawberry-lime-cooler": "1497534446932-c925b458314e",
+    "garden-mint-mojito": "1513558161293-cdaf765ed2fd",
+    "smoked-blackberry-shrub": "1536935338788-846bb9981813",
+    "vanilla-cold-brew-latte": "1461023058943-07fcbe16d735",
+    "chocolate-freakshake": "1577805947697-89e18249d767"
+  },
+  "editorial": {
+    "sliced-steak": "1558030006-450675393462",
+    "pizza-board": "1513104890138-7c749659a591",
+    "grill-smoke": "1599487488170-d11ec9c172f0",
+    "ingredients": "1498837167922-ddd27525d352",
+    "bread": "1509440159596-0249088772ff",
+    "plated-table": "1414235077428-338989a2e8c0",
+    "bar-room": "1514933651103-005eec06c04b",
+    "chef-plating": "1577219491135-ce391730fb2c",
+    "spread": "1504674900247-0877df9cc836",
+    "friends-dining": "1528605248644-14dd04022da1",
+    "dining-room": "1590846406792-0adc7f938f1d",
+    "wood-oven": "1579751626657-72bc17010498",
+    "olive-oil": "1474979266404-7eaacbcd87c5",
+    "tomatoes": "1558818498-28c1e002b655"
+  }
+}

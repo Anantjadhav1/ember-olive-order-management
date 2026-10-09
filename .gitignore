@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Builds and generated output
+dist/
+build/
+.react-router/
+*.tsbuildinfo
+coverage/
+.vite/
+.cache/
+
+# Environment and secrets (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases, dumps and runtime data
+.local/
+*.sql.gz
+*.dump
+dumps/
+backups/
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep
+
+# Test artefacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+e2e/.auth/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Claude Code session files
+.claude/
