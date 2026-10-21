@@ -18,7 +18,7 @@
     "dev:web": "npm run dev -w @ember-olive/web",
     "build": "npm run build -w @ember-olive/shared && npm run build -w @ember-olive/api && npm run build -w @ember-olive/web",
     "start": "concurrently -k -n api,web -c magenta,cyan \"npm:start -w @ember-olive/api\" \"npm:start -w @ember-olive/web\"",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

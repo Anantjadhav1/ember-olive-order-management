@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   isRouteErrorResponse,
   Link,
@@ -63,6 +63,11 @@ export default function App() {
   const [store] = useState(makeStore);
   const [queryClient] = useState(getQueryClient);
 
+  // Marks the document as interactive (used by the end-to-end tests to avoid racing hydration).
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true';
+  }, []);
+
   return (
     <ReduxProvider store={store}>
       <QueryClientProvider client={queryClient}>
@@ -102,6 +107,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main id="main" className="grid min-h-[100svh] place-items-center bg-ivory px-6 py-16">
+      {/* Error pages have no route meta, so they name the document themselves. */}
+      <title>{`${title} · EMBER & OLIVE`}</title>
       <div className="max-w-lg text-center">
         <LogoMark className="mx-auto size-12" />
         <p className="mt-8 eyebrow text-ember-600">Error {status}</p>

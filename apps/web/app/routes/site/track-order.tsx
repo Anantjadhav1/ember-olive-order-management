@@ -104,11 +104,14 @@ export default function TrackOrderPage() {
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.35 }}
               className="font-display text-display-lg"
-              aria-live="polite"
             >
               {meta.customerTitle}
             </motion.h1>
           </AnimatePresence>
+          {/* A persistent live region: the animated heading is replaced on every change. */}
+          <p className="sr-only" role="status" aria-live="polite">
+            {`Order status: ${meta.customerTitle}. ${meta.customerDescription}`}
+          </p>
           <p className="max-w-xl text-charcoal-700">{meta.customerDescription}</p>
           <p className="text-sm text-charcoal-600">
             Placed {formatDateTime(order.placedAt)}

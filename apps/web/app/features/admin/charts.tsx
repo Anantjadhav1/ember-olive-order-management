@@ -79,11 +79,13 @@ export function ColumnChart({
         <svg
           width={width}
           height={height}
-          role="img"
+          // A labelled group: each focusable bar below is announced on its own, and the
+          // axis text is hidden from assistive tech ("View as table" lists every value).
+          role="group"
           aria-label={`Column chart of ${unit} per day`}
         >
           {ticks.map((tick) => (
-            <g key={tick}>
+            <g key={tick} aria-hidden="true">
               <line
                 x1={margin.left}
                 x2={width - margin.right}
@@ -133,6 +135,7 @@ export function ColumnChart({
                 ) : null}
                 {showLabel ? (
                   <text
+                    aria-hidden="true"
                     x={x + barWidth / 2}
                     y={barTop - 6}
                     textAnchor="middle"
@@ -143,6 +146,7 @@ export function ColumnChart({
                 ) : null}
                 {index % labelEvery === 0 || index === data.length - 1 ? (
                   <text
+                    aria-hidden="true"
                     x={x + barWidth / 2}
                     y={height - 8}
                     textAnchor="middle"
@@ -159,6 +163,7 @@ export function ColumnChart({
                   height={plotHeight}
                   fill="transparent"
                   tabIndex={0}
+                  role="img"
                   aria-label={`${datum.label}: ${formatValue(datum.value)} ${unit}`}
                   onPointerEnter={() => setActive(index)}
                   onPointerLeave={() => setActive(null)}

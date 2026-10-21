@@ -39,7 +39,7 @@
   --color-charcoal-50: #f1f1ef;
   --color-charcoal-100: #dcddd9;
   --color-charcoal-300: #a7aaa3;
-  --color-charcoal-500: #80867c;
+  --color-charcoal-500: #686e64;
   --color-charcoal-600: #5f655b;
   --color-charcoal-700: #4a4f46;
   --color-charcoal-800: #33372f;
@@ -69,7 +69,7 @@
   --color-ember-900: #4a2013;
 
   --color-success: #3f6b3a;
-  --color-warning: #9a6a12;
+  --color-warning: #85590c;
   --color-info: #3d5a73;
 
   /* Editorial type scale (fluid). Body text uses the default Tailwind scale. */

@@ -21,7 +21,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | 3     | Menu, cart, checkout, order tracking             | ✅     |
 | 4     | Staff and admin dashboards                       | ✅     |
 | 5     | Motion polish and realtime updates               | ✅     |
-| 6     | Testing, accessibility, hardening                | ⏳     |
+| 6     | Testing, accessibility, hardening                | ✅     |
 | 7     | Docker, CI, documentation                        | ⏳     |
 
 ## Technology
@@ -128,20 +128,23 @@ DELIVERED`), and cancelling requires a reason that the customer sees.
 
 ## Useful scripts
 
-| Command                           | What it does                                  |
-| --------------------------------- | --------------------------------------------- |
-| `npm run dev`                     | API and web dev servers together              |
-| `npm run build`                   | Production builds (shared → api → web)        |
-| `npm run typecheck`               | TypeScript in every workspace                 |
-| `npm run lint` / `npm run format` | ESLint / Prettier                             |
-| `npm test`                        | Unit and integration tests in every workspace |
-| `npm run check`                   | Everything above, as CI runs it               |
-| `npm run db:migrate` / `db:seed`  | Apply migrations / load the demo dataset      |
-| `npm run db:reset`                | Drop, migrate and seed (never in production)  |
+| Command                           | What it does                                             |
+| --------------------------------- | -------------------------------------------------------- |
+| `npm run dev`                     | API and web dev servers together                         |
+| `npm run build`                   | Production builds (shared → api → web)                   |
+| `npm run typecheck`               | TypeScript in every workspace                            |
+| `npm run lint` / `npm run format` | ESLint / Prettier                                        |
+| `npm test`                        | Unit and integration tests in every workspace            |
+| `npm run test:e2e`                | Playwright end-to-end, accessibility and security checks |
+| `npm run check`                   | Everything above, as CI runs it                          |
+| `npm run db:migrate` / `db:seed`  | Apply migrations / load the demo dataset                 |
+| `npm run db:reset`                | Drop, migrate and seed (never in production)             |
 
 ## Documentation
 
 - [API reference](docs/api.md)
+- [Testing](docs/testing.md)
+- [Security](docs/security.md)
 - [Database design](docs/database.md)
 - [Media credits](docs/media-credits.md)
 

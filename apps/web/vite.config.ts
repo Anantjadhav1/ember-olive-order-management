@@ -28,6 +28,8 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       chunkSizeWarningLimit: 600,
+      // Never inline fonts as data: URIs; the CSP only allows fonts from 'self'.
+      assetsInlineLimit: (filePath: string) => (/\.woff2?$/.test(filePath) ? false : undefined),
     },
   };
 });

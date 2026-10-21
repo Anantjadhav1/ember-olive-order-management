@@ -52,7 +52,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col gap-8 p-5">
       <Link to="/admin" onClick={onNavigate} className="px-2 pt-1">
         <Logo tone="light" />
-        <span className="mt-2 block text-[0.7rem] font-bold tracking-[0.2em] text-ivory/45 uppercase">
+        <span className="mt-2 block text-[0.7rem] font-bold tracking-[0.2em] text-ivory/70 uppercase">
           Operations
         </span>
       </Link>

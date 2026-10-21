@@ -177,7 +177,7 @@ export default function KitchenBoardPage() {
                       ))}
                     </AnimatePresence>
                     {column.length === 0 ? (
-                      <li className="rounded-xl border border-dashed border-sand-400 p-4 text-center text-xs text-charcoal-500">
+                      <li className="rounded-xl border border-dashed border-sand-400 p-4 text-center text-xs text-charcoal-600">
                         Nothing here
                       </li>
                     ) : null}
