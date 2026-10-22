@@ -75,3 +75,34 @@ test.describe('signature dessert with reduced motion', () => {
     await expect(section(page).getByText(/Here is how we build it/)).toBeVisible();
   });
 });
+
+test.describe('signature dessert on short screens', () => {
+  for (const viewport of [
+    { width: 1902, height: 620 },
+    { width: 1280, height: 600 },
+    { width: 1366, height: 768 },
+  ]) {
+    test(`the copy and its button fit one screen at ${viewport.width}×${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await visit(page, '/');
+      for (const progress of [0.02, 0.5, 0.97]) {
+        await scrollThrough(page, progress);
+        await page.waitForTimeout(1200);
+        const fit = await page.evaluate(() => {
+          const element = document.querySelector('#signature')!;
+          const stage = element.firstElementChild!.getBoundingClientRect();
+          const cta = element.querySelector('a[href^="/menu/"]')!.getBoundingClientRect();
+          const eyebrow = element.querySelector('.eyebrow')!.getBoundingClientRect();
+          const header = document.querySelector('header')!.getBoundingClientRect();
+          return {
+            ctaInside: cta.bottom <= stage.bottom,
+            clearOfHeader: eyebrow.top >= header.bottom,
+          };
+        });
+        expect(fit, `at progress ${progress}`).toEqual({ ctaInside: true, clearOfHeader: true });
+      }
+    });
+  }
+});

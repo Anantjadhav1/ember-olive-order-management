@@ -82,6 +82,10 @@
   --text-display-lg: clamp(2.25rem, 1.4rem + 3.2vw, 4.75rem);
   --text-display-lg--line-height: 1;
   --text-display-lg--letter-spacing: -0.03em;
+  /* Like display-lg, but also capped by the viewport height (pinned, one-screen sections). */
+  --text-display-fit: clamp(2.25rem, min(1.4rem + 3.2vw, 8.5svh), 4.75rem);
+  --text-display-fit--line-height: 1;
+  --text-display-fit--letter-spacing: -0.03em;
   --text-display-md: clamp(1.75rem, 1.25rem + 1.8vw, 3rem);
   --text-display-md--line-height: 1.06;
   --text-display-md--letter-spacing: -0.02em;

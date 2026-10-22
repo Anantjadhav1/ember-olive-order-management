@@ -177,7 +177,7 @@ export function SignatureDessert() {
     >
       {/* Pinned: exactly one screen tall. Static (reduced motion): grows with its content. */}
       <div
-        className={cn('relative', staticMode ? 'lg:min-h-[100svh]' : 'h-[100svh] min-h-[36rem]')}
+        className={cn('relative', staticMode ? 'lg:min-h-[100svh]' : 'h-[100svh] min-h-[26rem]')}
       >
         {/* Warm, low key light behind the dish. */}
         <div
@@ -207,8 +207,12 @@ export function SignatureDessert() {
 
         <div
           className={cn(
-            'pointer-events-none relative container-page flex flex-col justify-between lg:justify-center lg:gap-10',
-            staticMode ? 'gap-8 pb-14 lg:min-h-[100svh] lg:py-24' : 'h-full pt-24 pb-10 lg:py-24',
+            // The copy must fit one screen at any height: it is centred, but never pushed
+            // above the top (safe), and clears the fixed header (4.5rem).
+            'pointer-events-none relative container-page flex flex-col justify-between lg:justify-center-safe lg:gap-[clamp(1.25rem,4svh,2.5rem)]',
+            staticMode
+              ? 'gap-8 pb-14 lg:min-h-[100svh] lg:py-24'
+              : 'h-full pt-24 pb-10 lg:pt-[6.5rem] lg:pb-10',
           )}
         >
           <div className="max-w-md">
@@ -216,12 +220,16 @@ export function SignatureDessert() {
               <span className="h-px w-8 bg-ember-400" aria-hidden="true" />
               Signature dessert
             </p>
-            <h2 id="signature-title" className="mt-4 font-display text-display-lg text-balance">
+            <h2 id="signature-title" className="mt-4 font-display text-display-fit text-balance">
               Built layer <span className="text-ember-300 italic">by layer.</span>
             </h2>
             <p
               id="signature-description"
-              className="mt-4 max-w-sm text-base leading-relaxed text-ivory/75 max-sm:sr-only lg:text-lg"
+              className={cn(
+                'mt-4 max-w-sm text-base leading-relaxed text-ivory/75 max-sm:sr-only lg:text-lg',
+                // On short screens the steps tell the story; the intro stays for screen readers.
+                !staticMode && '[@media(max-height:800px)]:sr-only',
+              )}
             >
               The {SIGNATURE_DESSERT.name}: three chocolate sponges, vanilla-bean cream, dark
               ganache and one glossy cherry.{' '}
@@ -239,7 +247,10 @@ export function SignatureDessert() {
                     aria-current={!staticMode && index === active ? 'step' : undefined}
                     className={cn(
                       'grid grid-cols-[2.25rem_1fr] gap-x-2 transition-colors duration-500',
-                      current ? 'text-ivory' : 'text-ivory/60 max-lg:sr-only',
+                      current
+                        ? 'text-ivory'
+                        : // Phones, and very short desktop screens, show only the current step.
+                          'text-ivory/60 max-lg:sr-only lg:[@media(max-height:640px)]:sr-only',
                     )}
                   >
                     <span
