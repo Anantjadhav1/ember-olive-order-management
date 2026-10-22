@@ -49,6 +49,8 @@ const menuSchema = z.object({
       name: z.string(),
       shortDescription: z.string(),
       description: z.string(),
+      /** Overrides the default "name: short description" alt text. */
+      imageAlt: z.string().optional(),
       price: decimal,
       isVegetarian: z.boolean().default(false),
       isVegan: z.boolean().default(false),
@@ -245,7 +247,7 @@ export async function seedDatabase(
           item.description,
           item.price,
           `/media/dishes/${item.slug}-1100.webp`,
-          `${item.name}: ${item.shortDescription.replace(/\.$/, '')}`,
+          item.imageAlt ?? `${item.name}: ${item.shortDescription.replace(/\.$/, '')}`,
           item.isVegetarian ? 1 : 0,
           item.isVegan ? 1 : 0,
           item.isGlutenFree ? 1 : 0,

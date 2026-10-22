@@ -30,7 +30,7 @@ const list = async (query = '') => {
 describe('public menu', () => {
   it('paginates the full catalogue', async () => {
     const page1 = await list('?pageSize=12');
-    expect(page1.meta).toMatchObject({ page: 1, pageSize: 12, total: 48, totalPages: 4 });
+    expect(page1.meta).toMatchObject({ page: 1, pageSize: 12, total: 49, totalPages: 5 });
     expect(page1.data).toHaveLength(12);
     const page4 = await list('?pageSize=12&page=4');
     expect(page4.data).toHaveLength(12);
@@ -60,33 +60,33 @@ describe('public menu', () => {
   });
 
   it('filters by category and dietary needs', async () => {
-    const pizzas = await list('?category=wood-fired-pizza&pageSize=48');
+    const pizzas = await list('?category=wood-fired-pizza&pageSize=60');
     expect(pizzas.data.length).toBe(6);
     expect(pizzas.data.every((item) => item.category.slug === 'wood-fired-pizza')).toBe(true);
 
-    const vegan = await list('?diet=vegan&pageSize=48');
+    const vegan = await list('?diet=vegan&pageSize=60');
     expect(vegan.data.length).toBeGreaterThan(0);
     expect(vegan.data.every((item) => item.isVegan && item.isVegetarian)).toBe(true);
 
-    const veganGlutenFree = await list('?diet=vegan,gluten-free&pageSize=48');
+    const veganGlutenFree = await list('?diet=vegan,gluten-free&pageSize=60');
     expect(veganGlutenFree.data.every((item) => item.isVegan && item.isGlutenFree)).toBe(true);
     expect(veganGlutenFree.data.length).toBeLessThan(vegan.data.length);
   });
 
   it('sorts by price and popularity', async () => {
-    const byPrice = await list('?sort=price-asc&availableOnly=true&pageSize=48');
+    const byPrice = await list('?sort=price-asc&availableOnly=true&pageSize=60');
     const prices = byPrice.data.map((item) => item.priceMinor);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
 
-    const popular = await list('?sort=popular&availableOnly=true&pageSize=48');
+    const popular = await list('?sort=popular&availableOnly=true&pageSize=60');
     const counts = popular.data.map((item) => item.orderCount);
     expect(counts).toEqual([...counts].sort((a, b) => b - a));
     expect(counts[0]).toBeGreaterThan(0);
   });
 
   it('can hide sold-out dishes and lists them last otherwise', async () => {
-    const all = await list('?pageSize=48');
-    const available = await list('?availableOnly=true&pageSize=48');
+    const all = await list('?pageSize=60');
+    const available = await list('?availableOnly=true&pageSize=60');
     expect(available.data.every((item) => item.isAvailable)).toBe(true);
     expect(available.meta.total).toBe(all.meta.total - 1);
     expect(all.data[all.data.length - 1]!.isAvailable).toBe(false);

@@ -78,7 +78,7 @@ cp .env.example .env        # then set SESSION_SECRET (see the comment in the fi
 
 ```bash
 npm run db:migrate          # versioned SQL migrations
-npm run db:seed             # demo users, 48 dishes, promo codes and ~30 days of orders
+npm run db:seed             # demo users, 49 dishes, promo codes and ~30 days of orders
 npm run dev                 # API on :4000, web on http://localhost:5173
 ```
 
@@ -105,9 +105,15 @@ Promo codes to try: `WELCOME10`, `EMBER100`, and `FIREFRIDAY` (expired on purpos
 - **Motion.** The landing page uses GSAP ScrollTrigger and SplitText with Lenis smooth
   scrolling (desktop pointers only); components use Motion for React; route changes use the
   View Transitions API, so a dish photo morphs from its menu card into the dish page.
+- **Signature dessert.** A pinned, scroll-scrubbed three.js scene builds the Ember Black Forest
+  layer by layer: the sponge slides onto the plate, cream is poured and spread, more layers and
+  glossy ganache drips follow, a cherry drops and bounces, then the cake turns in warm light and
+  a slice slides out. Scrolling back takes it apart again. three.js loads only when the section
+  approaches and draws only while it is on screen.
 - **Reduced motion.** With `prefers-reduced-motion: reduce`, smooth scrolling, scroll
   animations, view transitions and the hero slideshow are switched off and content is shown
-  in its final state.
+  in its final state. The signature dessert is not pinned: the finished cake is drawn once and
+  every step is listed.
 
 ## Operations workspace (`/admin`)
 

@@ -774,6 +774,21 @@
     },
     {
       "category": "desserts",
+      "slug": "ember-black-forest-cake",
+      "name": "Ember Black Forest",
+      "shortDescription": "Three chocolate sponges, vanilla-bean cream, glossy ganache and a fresh cherry.",
+      "description": "Our signature dessert: three layers of dark chocolate sponge brushed with cherry syrup and stacked with vanilla-bean whipped cream, then finished with a pour of glossy dark ganache, piped cream rosettes, chocolate curls and one fresh cherry. Served by the slice.",
+      "imageAlt": "3D render of the Ember Black Forest: three chocolate sponges layered with vanilla cream, dark ganache drips and a cherry on top, with one slice pulled out",
+      "price": "429.00",
+      "isVegetarian": true,
+      "isChefSpecial": true,
+      "allergens": ["gluten", "egg", "dairy"],
+      "calories": 560,
+      "prepTimeMinutes": 5,
+      "optionTemplate": "dessert"
+    },
+    {
+      "category": "desserts",
       "slug": "raspberry-cream-torte",
       "name": "Raspberry Cream Torte",
       "shortDescription": "Light sponge, vanilla cream and fresh raspberries.",

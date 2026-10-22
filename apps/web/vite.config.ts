@@ -26,6 +26,11 @@ export default defineConfig(({ mode }) => {
         '/socket.io': { target: apiTarget, ws: true, xfwd: true },
       },
     },
+    // three.js is only reached through a dynamic import; pre-bundle it so the dev server
+    // does not reload the page the first time the signature-dessert scene loads.
+    optimizeDeps: {
+      include: ['three', 'three/addons/environments/RoomEnvironment.js'],
+    },
     build: {
       chunkSizeWarningLimit: 600,
       // Never inline fonts as data: URIs; the CSP only allows fonts from 'self'.

@@ -6,8 +6,8 @@ Four layers, from fast and narrow to slow and end to end. Everything runs locall
 | ------------------------ | ----------------------------------------------- | -------------------------- | ----- |
 | Shared domain logic      | Vitest                                          | `packages/shared/test`     | 29    |
 | API integration          | Vitest, Supertest, Socket.IO client, real MySQL | `apps/api/test`            | 81    |
-| Web components and state | Vitest, React Testing Library, jsdom            | `apps/web/app/**/*.test.*` | 39    |
-| End to end               | Playwright, axe-core                            | `e2e/`                     | 29    |
+| Web components and state | Vitest, React Testing Library, jsdom            | `apps/web/app/**/*.test.*` | 43    |
+| End to end               | Playwright, axe-core                            | `e2e/`                     | 32    |
 
 ## Running the tests
 
@@ -67,6 +67,9 @@ cache invalidation, staff-only announcements, session re-check when the server d
 - `accessibility` – axe (WCAG 2.2 A/AA) on public, customer and operations pages with zero
   serious or critical violations; a real 404; the skip link; no sideways scrolling at 375 px;
   with reduced motion, all content is visible without animation and Lenis never starts
+- `signature-dessert` – the 3D scene loads, each scroll position shows the right chapter
+  (forwards and backwards), the call to action opens the real dish, and with reduced motion the
+  finished cake and every step are shown without pinning the page
 - `security` – nonce-based CSP with a fresh nonce per response and no violations, HttpOnly
   SameSite session cookie, no tokens in web storage, and API errors without internals
 

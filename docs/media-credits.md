@@ -12,6 +12,17 @@ good practice.
 - **Selection:** candidates were reviewed on contact sheets. Photos with visible brand logos or
   that centre identifiable people were not used for prominent placements.
 
+## Signature dessert (3D)
+
+The home page's "Built layer by layer" section is a real-time three.js scene: the Ember Black
+Forest is built from procedural geometry and textures painted on canvases at start-up, so it
+uses no 3D models, photographs or downloads. Its menu photo
+(`dishes/ember-black-forest-cake-*.webp`) is a still rendered from that same scene by
+[`scripts/media/render-signature-dessert.mjs`](../scripts/media/render-signature-dessert.mjs);
+its alt text says it is a 3D render. It is original work, not from Unsplash. To use a real
+photograph instead, replace both files (4:3, 1100 and 600 px wide) and edit `imageAlt` for the
+dish in `database/seeds/menu.json`.
+
 ## Hero video and Higgsfield
 
 The brief asked for an optional AI-generated hero video (Higgsfield). The Higgsfield account

@@ -14,6 +14,7 @@ export const DISH_IMAGES = [
   '/media/dishes/chocolate-freakshake-1100.webp',
   '/media/dishes/crispy-falafel-tahini-1100.webp',
   '/media/dishes/dark-chocolate-brownie-1100.webp',
+  '/media/dishes/ember-black-forest-cake-1100.webp',
   '/media/dishes/diavola-chicken-pepperoni-1100.webp',
   '/media/dishes/dum-lamb-biryani-1100.webp',
   '/media/dishes/ember-caesar-1100.webp',

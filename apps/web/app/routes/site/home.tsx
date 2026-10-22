@@ -7,6 +7,7 @@ import { Ingredients } from '~/features/landing/ingredients';
 import { Marquee } from '~/features/landing/marquee';
 import { OrderCta } from '~/features/landing/order-cta';
 import { Philosophy } from '~/features/landing/philosophy';
+import { SignatureDessert } from '~/features/landing/signature-dessert';
 import { Testimonials } from '~/features/landing/testimonials';
 import { useLandingMotion } from '~/features/landing/use-landing-motion';
 import { useSmoothScroll } from '~/features/landing/use-smooth-scroll';
@@ -51,6 +52,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <Hero />
         <Marquee />
         <FeaturedDishes />
+        <SignatureDessert />
         <Philosophy />
         <Ingredients />
         <ChefRecommends />

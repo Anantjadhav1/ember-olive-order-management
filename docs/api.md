@@ -52,7 +52,7 @@ Base URL: `/api/v1` (the web app proxies it, so browsers call the same origin).
 | Method | Path          | Notes                                                                                                                                                                                              |
 | ------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/categories` | active categories with dish counts                                                                                                                                                                 |
-| GET    | `/menu`       | `search`, `category` (slug), `diet` (`vegetarian,vegan,gluten-free`), `sort` (`popular`, `price-asc`, `price-desc`, `name`), `availableOnly`, `featured`, `chefSpecial`, `page`, `pageSize` (≤ 48) |
+| GET    | `/menu`       | `search`, `category` (slug), `diet` (`vegetarian,vegan,gluten-free`), `sort` (`popular`, `price-asc`, `price-desc`, `name`), `availableOnly`, `featured`, `chefSpecial`, `page`, `pageSize` (≤ 60) |
 | GET    | `/menu/:slug` | dish detail with option groups, allergens, calories and prep time                                                                                                                                  |
 
 ### Back office (`/admin`, STAFF or ADMIN)
