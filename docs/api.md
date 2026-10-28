@@ -2,6 +2,10 @@
 
 Base URL: `/api/v1` (the web app proxies it, so browsers call the same origin).
 
+Machine-readable: [`openapi.json`](openapi.json) (OpenAPI 3.1, generated from the same Zod
+schemas the API validates with; also served at `GET /api/v1/openapi.json`). A runnable
+[Postman collection](../postman/) walks the customer, staff and admin journeys.
+
 ## Conventions
 
 - **Success:** `{ "data": … }`; paginated lists add `"meta": { page, pageSize, total, totalPages }`.

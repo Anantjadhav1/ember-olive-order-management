@@ -9,3 +9,5 @@ package-lock.json
 apps/web/public
 database/migrations/*.sql
 .local
+docs/openapi.json
+postman/*.json

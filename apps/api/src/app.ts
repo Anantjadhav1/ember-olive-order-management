@@ -7,6 +7,7 @@ import { config } from './config/env.js';
 import { logger } from './config/logger.js';
 import { loadUser } from './middleware/auth.js';
 import { csrfProtection } from './middleware/csrf.js';
+import { buildOpenApi } from './docs/openapi.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 import { apiRateLimiter } from './middleware/rate-limit.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
@@ -78,6 +79,12 @@ export function createApp(): Express {
   api.use(apiRateLimiter);
   // Health checks stay cheap: no session lookup.
   api.use('/health', healthRouter);
+  // Machine-readable API description (also committed as docs/openapi.json).
+  let openApi: ReturnType<typeof buildOpenApi> | undefined;
+  api.get('/openapi.json', (_req, res) => {
+    openApi ??= buildOpenApi();
+    res.json(openApi);
+  });
 
   // Session -> current user -> CSRF checks, for everything below.
   api.use(sessionMiddleware);

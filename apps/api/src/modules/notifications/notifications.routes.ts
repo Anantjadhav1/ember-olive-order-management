@@ -6,7 +6,9 @@ import { validate } from '../../lib/validation.js';
 import { requireAuth } from '../../middleware/auth.js';
 import { notificationsRepository } from './notifications.repository.js';
 
-const listQuery = z.object({ limit: z.coerce.number().int().min(1).max(50).default(10) });
+export const notificationsListQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});
 
 export const notificationsController = {
   list: (async (req, res) => {
@@ -35,7 +37,11 @@ export const notificationsController = {
 /** In-app notifications for the signed-in user only. */
 export const notificationsRouter = Router();
 notificationsRouter.use(requireAuth);
-notificationsRouter.get('/', validate('query', listQuery), notificationsController.list);
+notificationsRouter.get(
+  '/',
+  validate('query', notificationsListQuerySchema),
+  notificationsController.list,
+);
 notificationsRouter.post('/read-all', notificationsController.readAll);
 notificationsRouter.patch(
   '/:id/read',

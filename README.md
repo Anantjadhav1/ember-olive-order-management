@@ -22,7 +22,7 @@ The project is built in seven checkpoints. This README grows with each one.
 | 4     | Staff and admin dashboards                       | ✅     |
 | 5     | Motion polish and realtime updates               | ✅     |
 | 6     | Testing, accessibility, hardening                | ✅     |
-| 7     | Docker, CI, documentation                        | ⏳     |
+| 7     | CI, API docs (OpenAPI, Postman), deployment docs | ✅     |
 
 ## Technology
 
@@ -145,13 +145,17 @@ DELIVERED`), and cancelling requires a reason that the customer sees.
 | `npm run check`                   | Everything above, as CI runs it                          |
 | `npm run db:migrate` / `db:seed`  | Apply migrations / load the demo dataset                 |
 | `npm run db:reset`                | Drop, migrate and seed (never in production)             |
+| `npm run docs:openapi`            | Regenerate `docs/openapi.json` from the Zod schemas      |
 
 ## Documentation
 
-- [API reference](docs/api.md)
+- [Architecture](docs/architecture.md)
+- [API reference](docs/api.md), [OpenAPI 3.1](docs/openapi.json) (also served at `/api/v1/openapi.json`) and a [Postman collection](postman/)
 - [Testing](docs/testing.md)
 - [Security](docs/security.md)
 - [Database design](docs/database.md)
+- [Deployment](docs/deployment.md)
+- [Demo walkthrough](docs/demo-walkthrough.md)
 - [Media credits](docs/media-credits.md)
 
 ## Credits

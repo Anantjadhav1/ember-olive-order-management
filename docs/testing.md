@@ -5,7 +5,7 @@ Four layers, from fast and narrow to slow and end to end. Everything runs locall
 | Layer                    | Tools                                           | Where                      | Count |
 | ------------------------ | ----------------------------------------------- | -------------------------- | ----- |
 | Shared domain logic      | Vitest                                          | `packages/shared/test`     | 29    |
-| API integration          | Vitest, Supertest, Socket.IO client, real MySQL | `apps/api/test`            | 81    |
+| API integration          | Vitest, Supertest, Socket.IO client, real MySQL | `apps/api/test`            | 84    |
 | Web components and state | Vitest, React Testing Library, jsdom            | `apps/web/app/**/*.test.*` | 43    |
 | End to end               | Playwright, axe-core                            | `e2e/`                     | 35    |
 

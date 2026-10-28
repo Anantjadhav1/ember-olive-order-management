@@ -17,7 +17,7 @@ import { adminMenuRouter } from '../menu/menu.routes.js';
 import { adminOrdersController } from '../orders/orders.admin.controller.js';
 import { adminUsersController } from '../users/admin-users.controller.js';
 
-const usersQuerySchema = z.object({
+export const adminUsersQuerySchema = z.object({
   search: z.string().trim().max(80).optional(),
   role: z.enum(ROLES).optional(),
   page: z.coerce.number().int().min(1).max(1_000).default(1),
@@ -58,7 +58,7 @@ adminRouter.patch(
 adminRouter.get(
   '/users',
   requireAdmin,
-  validate('query', usersQuerySchema),
+  validate('query', adminUsersQuerySchema),
   adminUsersController.list,
 );
 adminRouter.patch(
