@@ -122,6 +122,7 @@ export function SignatureDessert() {
         sceneRef.current = scene;
         scene.setProgress(staticRef.current ? 1 : progressRef.current);
         scene.renderOnce();
+        section.dataset.renderer = scene.softwareRendering ? 'software' : 'gpu';
         if (visibleRef.current && !staticRef.current) scene.start();
         setStatus('ready');
       } catch {

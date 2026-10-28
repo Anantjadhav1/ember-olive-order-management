@@ -16,6 +16,8 @@ import { createDessertTextures, seededRandom } from './textures';
 export type SceneQuality = 'high' | 'low';
 
 export interface DessertScene {
+  /** True when WebGL runs without graphics acceleration (lighter quality, capped frame rate). */
+  readonly softwareRendering: boolean;
   /** Moves the assembly to a point between 0 (empty plate) and 1 (finished and sliced). */
   setProgress(progress: number): void;
   /** Starts or stops the render loop (run it only while the section is on screen). */
@@ -189,18 +191,32 @@ function cherryGeometry(radius: number) {
   return geometry;
 }
 
-export function createDessertScene(container: HTMLElement, quality: SceneQuality): DessertScene {
-  const segments = quality === 'high' ? 128 : 72;
+/** True for CPU-only WebGL (no graphics acceleration), where every frame is expensive. */
+function isSoftwareRenderer(renderer: THREE.WebGLRenderer) {
+  const gl = renderer.getContext();
+  const debug = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
+export function createDessertScene(container: HTMLElement, requested: SceneQuality): DessertScene {
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality === 'high' ? 2 : 1.5));
+  // Without a GPU, use the lightest settings and a lower frame rate so scrolling stays smooth.
+  const software = isSoftwareRenderer(renderer);
+  const quality: SceneQuality = software ? 'low' : requested;
+  const segments = quality === 'high' ? 128 : 72;
+  renderer.setPixelRatio(
+    software ? 0.75 : Math.min(window.devicePixelRatio, quality === 'high' ? 2 : 1.5),
+  );
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
-  renderer.shadowMap.enabled = true;
+  // Real-time shadows double the cost of a frame; without a GPU the contact shadow suffices.
+  renderer.shadowMap.enabled = !software;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
@@ -692,6 +708,7 @@ export function createDessertScene(container: HTMLElement, quality: SceneQuality
   }
   const observer = new ResizeObserver(() => {
     resize();
+    dirty = true;
     if (!running) renderOnce();
   });
   observer.observe(container);
@@ -712,7 +729,18 @@ export function createDessertScene(container: HTMLElement, quality: SceneQuality
   const timer = new THREE.Timer();
   let elapsed = 0;
   let running = false;
+  let lastFrame = -Infinity;
+  /**
+   * Without a GPU, frames are drawn only when the scene changed (scroll or resize), at most
+   * ~12 a second, and the embers stop drifting, so the page stays responsive.
+   */
+  const minFrameGap = software ? 80 : 0;
+  let dirty = true;
   function tick(time: number) {
+    if (software && !dirty) return;
+    if (time - lastFrame < minFrameGap) return;
+    lastFrame = time;
+    dirty = false;
     timer.update(time);
     const delta = Math.min(timer.getDelta(), 0.05);
     elapsed += delta;
@@ -737,8 +765,10 @@ export function createDessertScene(container: HTMLElement, quality: SceneQuality
   }
 
   return {
+    softwareRendering: software,
     setProgress(progress) {
       timeline.progress(Math.min(Math.max(progress, 0), 1));
+      dirty = true;
     },
     start() {
       if (running) return;
