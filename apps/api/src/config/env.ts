@@ -12,10 +12,11 @@ if (fs.existsSync(rootEnvFile)) process.loadEnvFile(rootEnvFile);
 
 const PLACEHOLDER_SECRET = 'replace-with-at-least-32-random-characters';
 
-const optionalMinor = z
+/** Free delivery from this subtotal (₹999 by default, as in .env.example); empty = never. */
+const freeDeliveryThreshold = z
   .string()
-  .optional()
-  .transform((value) => (value === undefined || value.trim() === '' ? null : Number(value)))
+  .default('99900')
+  .transform((value) => (value.trim() === '' ? null : Number(value)))
   .pipe(z.number().int().min(0).nullable());
 
 const envSchema = z
@@ -64,7 +65,7 @@ const envSchema = z
     LOCALE: z.string().min(2).default('en-IN'),
     TAX_RATE_BPS: z.coerce.number().int().min(0).max(5_000).default(500),
     DELIVERY_FEE_MINOR: z.coerce.number().int().min(0).default(4_900),
-    FREE_DELIVERY_THRESHOLD_MINOR: optionalMinor,
+    FREE_DELIVERY_THRESHOLD_MINOR: freeDeliveryThreshold,
     MIN_ORDER_SUBTOTAL_MINOR: z.coerce.number().int().min(0).default(29_900),
     ESTIMATED_DELIVERY_MINUTES: z.coerce.number().int().min(5).max(240).default(35),
     /** The restaurant's UTC offset, used for "today" and daily dashboard buckets (IST = 330). */
